@@ -1,0 +1,1421 @@
+% ============================================================
+%  EPICURE — HCI DESIGN REPORT
+%  Restaurant Finder Application
+%  Complete HCI Principle Mapping
+% ============================================================
+\documentclass[12pt,a4paper]{article}
+
+% Packages
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[margin=2.5cm]{geometry}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{booktabs}
+\usepackage{longtable}
+\usepackage{tabularx}
+\usepackage{array}
+\usepackage{enumitem}
+\usepackage{titlesec}
+\usepackage{fancyhdr}
+\usepackage{hyperref}
+\usepackage{mdframed}
+\usepackage{multicol}
+\usepackage{tcolorbox}
+\usepackage{fontawesome5}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{parskip}
+\usepackage{float}
+\usepackage{caption}
+\usepackage{subcaption}
+\usepackage{tikz}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{listings}
+\usepackage{setspace}
+\usepackage{soul}
+
+% ---- Colors ----
+\definecolor{epicuregold}{RGB}{184,134,11}
+\definecolor{epicuredark}{RGB}{30,20,10}
+\definecolor{epicurecream}{RGB}{250,245,235}
+\definecolor{epicureaccent}{RGB}{139,90,43}
+\definecolor{hciprimary}{RGB}{25,55,109}
+\definecolor{hcisecondary}{RGB}{70,130,180}
+\definecolor{hcilight}{RGB}{220,235,250}
+\definecolor{successgreen}{RGB}{34,139,34}
+\definecolor{warningred}{RGB}{180,30,30}
+\definecolor{principlebox}{RGB}{240,248,255}
+
+% ---- tcolorbox styles ----
+\tcbuselibrary{skins, breakable, listings}
+
+\newtcolorbox{principleBox}[2][]{
+  breakable,
+  enhanced,
+  colback=hcilight,
+  colframe=hciprimary,
+  colbacktitle=hciprimary,
+  coltitle=white,
+  fonttitle=\bfseries\small,
+  title={#2},
+  left=6pt, right=6pt, top=4pt, bottom=4pt,
+  #1
+}
+
+\newtcolorbox{featureBox}[2][]{
+  breakable,
+  enhanced,
+  colback=epicurecream,
+  colframe=epicuregold,
+  colbacktitle=epicuregold,
+  coltitle=epicuredark,
+  fonttitle=\bfseries\small,
+  title={#2},
+  left=6pt, right=6pt, top=4pt, bottom=4pt,
+  #1
+}
+
+\newtcolorbox{screenshotBox}[1][]{
+  breakable,
+  enhanced,
+  colback=gray!10,
+  colframe=gray!50,
+  left=4pt, right=4pt, top=4pt, bottom=4pt,
+  #1
+}
+
+\newtcolorbox{checkBox}[1][]{
+  enhanced,
+  colback=green!8,
+  colframe=successgreen,
+  left=6pt, right=6pt, top=4pt, bottom=4pt,
+  #1
+}
+
+% ---- Section formatting ----
+\titleformat{\section}
+  {\color{hciprimary}\Large\bfseries}
+  {\thesection}{1em}{}[\color{epicuregold}\rule{\linewidth}{1.5pt}]
+
+\titleformat{\subsection}
+  {\color{epicureaccent}\large\bfseries}
+  {\thesubsection}{0.8em}{}
+
+\titleformat{\subsubsection}
+  {\color{epicuredark}\normalsize\bfseries}
+  {\thesubsubsection}{0.6em}{}
+
+% ---- Header / footer ----
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\color{hciprimary}\textbf{Epicure} — HCI Design Report}
+\fancyhead[R]{\small\color{epicureaccent}Restaurant Finder Application}
+\fancyfoot[C]{\small\color{gray}\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\footrulewidth}{0pt}
+
+% ---- Hyperref ----
+\hypersetup{
+  colorlinks=true,
+  linkcolor=hciprimary,
+  urlcolor=hcisecondary,
+  pdftitle={Epicure - HCI Design Report},
+  pdfauthor={HCI End Semester Project},
+}
+
+% ---- Custom commands ----
+\newcommand{\hciTag}[1]{\textcolor{hciprimary}{\small\textbf{[#1]}}}
+\newcommand{\featureTag}[1]{\textcolor{epicureaccent}{\small\textit{Feature: #1}}}
+\newcommand{\principle}[2]{\vspace{2pt}\noindent\textcolor{hciprimary}{\faCheckCircle}\;\textbf{#1}\;\textcolor{gray}{\small— #2}}
+\newcommand{\imagePlaceholder}[1]{%
+  \begin{screenshotBox}
+    \centering
+    \vspace{0.3cm}
+    \begin{tikzpicture}
+      \draw[dashed, gray!60, line width=1pt] (0,0) rectangle (14.5cm, 8.16cm);
+      \node[gray!70, font=\large\bfseries] at (7.25cm, 4.08cm) {Screenshot: #1};
+      \node[gray!50, font=\small] at (7.25cm, 3.5cm) {(16:9 — insert actual screenshot here)};
+    \end{tikzpicture}
+    \vspace{0.3cm}
+  \end{screenshotBox}
+  \vspace{4pt}
+}
+
+% ---- listing style ----
+\lstset{
+  basicstyle=\ttfamily\footnotesize,
+  backgroundcolor=\color{gray!8},
+  frame=single,
+  rulecolor=\color{gray!40},
+  breaklines=true,
+  keywordstyle=\color{hciprimary}\bfseries,
+  commentstyle=\color{gray},
+  stringstyle=\color{epicureaccent},
+}
+
+% ============================================================
+\begin{document}
+% ============================================================
+
+% ---- Title Page ----
+\begin{titlepage}
+  \pagecolor{epicuredark}
+  \color{white}
+  \centering
+  \vspace*{2cm}
+
+  {\fontsize{50}{60}\selectfont\textbf{\textcolor{epicuregold}{EPICURE}}}\\[0.4cm]
+  {\Large\textit{\textcolor{epicurecream}{Restaurant Discovery Platform}}}\\[2cm]
+
+  \begin{tcolorbox}[
+    enhanced, colback=epicuregold!20, colframe=epicuregold,
+    width=12cm, arc=0pt, boxrule=1.5pt
+  ]
+    \centering\large\textbf{\textcolor{white}{HCI Design \& Implementation Report}}\\[6pt]
+    \normalsize\textcolor{epicurecream}{
+      A comprehensive mapping of Human-Computer Interaction principles\\
+      to every feature of the Epicure restaurant finder application.
+    }
+  \end{tcolorbox}
+
+  \vspace{1.5cm}
+  {\large\textcolor{epicurecream}{End-Semester HCI Project}}\\[0.5cm]
+  \textcolor{epicuregold}{\rule{8cm}{0.5pt}}\\[0.5cm]
+  {\normalsize\textcolor{gray!60}{
+    Technology Stack: React · TypeScript · Vite · Tailwind CSS\\[4pt]
+    Principles Covered: Shneiderman · Nielsen · Norman · Gestalt ·\\
+    Universal Design · Cialdini · Design Laws · Web Usability · User Support
+  }}\\[2cm]
+  {\small\textcolor{gray!40}{\today}}
+\end{titlepage}
+\pagecolor{white}\color{black}
+
+% ---- Table of Contents ----
+\newpage
+\tableofcontents
+\newpage
+
+% ============================================================
+\section{Executive Summary \& Project Overview}
+% ============================================================
+
+\begin{featureBox}{Epicure — Project Overview}
+\textbf{Epicure} is a sophisticated restaurant discovery and booking web application built on React (TypeScript) with Vite and Tailwind CSS. The application targets food enthusiasts seeking curated dining experiences, applying rigorous HCI principles at every level of design to create an elegant, accessible, and persuasive user experience.
+\end{featureBox}
+
+\subsection{Application Pages \& Features}
+\begin{center}
+\begin{tabularx}{\linewidth}{>{\bfseries\color{hciprimary}}l X}
+\toprule
+Page / Component & Features Implemented \\
+\midrule
+Landing Page & Interactive 3D globe, hero search, location selector, featured cards \\
+Search / Discover & Real-time filtering, cuisine/price/rating filters, grid/list toggle \\
+Restaurant Page & Image carousel, tab navigation (Overview, Menu, Reviews, Hours), reservation wizard, write-a-review \\
+Deals Page & Claim Deal modal, flash/weekend/lunch/members filter, scarcity indicators \\
+Reviews Page & Aggregated community reviews, rating summaries \\
+Awards Page & Curated dining awards and recognition \\
+Favourites Page & Persistent saved restaurants via localStorage \\
+Docs Page & In-app help documentation, keyboard shortcut reference \\
+Navbar & Font size A−/A+ controls, user avatar, sign-in/out, search \\
+Auth Modal & Email+password (unmasked), Google OAuth, Phone OTP \\
+Chatbot & Rule-based assistant in bottom-right corner \\
+Keyboard Shortcuts & Customizable expert navigation overlay \\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+\imagePlaceholder{Epicure Landing Page — Hero with Globe}
+
+% ============================================================
+\section{Affordance \& Norman's 6 Design Principles}
+% ============================================================
+
+Norman's principles from \textit{The Design of Everyday Things} ensure that every interface element communicates its function through its form.
+
+\subsection{D6 — Affordance: Visual Cues for Interaction}
+
+\begin{principleBox}{D6 Affordance — ``Object's form signals its function''}
+Affordance means the design of an element communicates how it should be used \textit{without instruction}. Buttons must look pressable; links must look clickable; sliders must look draggable.
+\end{principleBox}
+
+\begin{featureBox}{Epicure Implementation}
+\begin{itemize}[leftmargin=*]
+  \item \textbf{Primary CTA Buttons}: The ``Discover Restaurants'' hero button uses raised styling, background colour, border-radius, and a hover shadow — unmistakably pressable.
+  \item \textbf{Restaurant Cards}: Cards have visible borders, shadows, and scale on hover — affording ``click to open'' like a physical card being picked up.
+  \item \textbf{Heart Icon (Favourite)}: A hollow heart on the card image affords ``click to fill/save'' — leveraging the universal save metaphor.
+  \item \textbf{A− / A+ Font Controls}: Styled as labelled square buttons with a divider — affords a two-state stepper control familiar from any settings panel.
+  \item \textbf{Star Picker (Write Review)}: Stars scale on hover and fill with colour — the animation affords ``click selects rating''.
+  \item \textbf{Chevron Icon on Deals}: A right-pointing \texttt{ChevronRight} beside ``Claim Deal'' affords a forward-navigation action.
+\end{itemize}
+\end{featureBox}
+
+\subsection{D1 — Visibility: Discoverable Functions}
+
+\begin{featureBox}{Epicure Implementation}
+\begin{itemize}[leftmargin=*]
+  \item All primary navigation labels (\textit{Discover, Deals, Reviews, Awards, Help}) are visible in the top navbar without hover or scroll.
+  \item The favourites heart badge with a red counter is always visible in the navbar, regardless of page.
+  \item Open/Closed restaurant status is shown as a green/red dot directly on the card image — no click needed to discover status.
+  \item The ``Claim Deal'' button is a full-width gold button at the bottom of every deal card — impossible to miss (Fitts' Law applies too).
+\end{itemize}
+\end{featureBox}
+
+\subsection{D2 — Feedback: Immediate Action Signals}
+
+Every action in Epicure produces a visible, proportional response.
+
+\begin{featureBox}{Epicure Implementation}
+\begin{itemize}[leftmargin=*]
+  \item \textbf{Toast Notifications}: Saving a favourite emits ``Saved to favourites!'' (green); removing emits ``Removed from saved restaurants'' (info) via the global \texttt{ToastContext}.
+  \item \textbf{Button Loading States}: The Sign In, Claim Deal, and Submit Review buttons show a spinner when loading — satisfying \textit{``I know something is happening''}.
+  \item \textbf{Heart Animation}: Heart icon scales to 110\% on save (\texttt{scale-110}) with fill transition — tactile visual feedback.
+  \item \textbf{Review Submission}: After submitting, the form is replaced by a success card with a green checkmark icon and the user's name confirmed.
+\end{itemize}
+\end{featureBox}
+
+\subsection{D3 — Constraints: Restrict to Valid Actions}
+
+\begin{featureBox}{Epicure Implementation}
+\begin{itemize}[leftmargin=*]
+  \item The ``Write a Review'' form submits only if: (a) a star rating is selected and (b) review body $\geq$ 20 characters — otherwise an inline error appears.
+  \item The Claim Deal form requires Name, Email, and a future date — past dates are disabled via \texttt{min=\{today\}} on the date input.
+  \item The A− button is disabled (\texttt{disabled} attribute) when font size reaches minimum 14px; A+ is disabled at maximum 24px.
+\end{itemize}
+\end{featureBox}
+
+\subsection{D4 — Mapping: Controls Relate Logically to Effects}
+
+\begin{featureBox}{Epicure Implementation}
+\begin{itemize}[leftmargin=*]
+  \item \textbf{Image Carousel}: Left/Right chevron buttons map spatially to left/right image navigation — the direction of the control matches the direction of its effect.
+  \item \textbf{Tab Navigation}: Horizontal tabs (Overview $\to$ Menu $\to$ Reviews $\to$ Hours) map to their panel content directly below — horizontally ordered.
+  \item \textbf{Filter Chips}: Active cuisine/price filter chips are highlighted gold — the chip directly maps to the current filtered state.
+  \item \textbf{A− / A+}: The minus button shrinks font; the plus button grows it — a spatial metaphor of scale.
+\end{itemize}
+\end{featureBox}
+
+\subsection{D5 — Consistency: Same Input, Same Result}
+
+\begin{featureBox}{Epicure Implementation}
+\begin{itemize}[leftmargin=*]
+  \item Every heart icon across the application (card, restaurant page, Navbar, Favourites listing) behaves identically: click to toggle save state.
+  \item All primary action buttons share the same gold/dark background, same border-radius, same hover state.
+  \item Error messages always appear in red below the relevant input field — never as alerts or modals.
+\end{itemize}
+\end{featureBox}
+
+\imagePlaceholder{Restaurant Card — Affordance: Heart Button, Badges, Open/Closed Dot, Hover State}
+
+% ============================================================
+\section{Shneiderman's 8 Golden Rules}
+% ============================================================
+
+\subsection{S1 — Strive for Consistency}
+
+\begin{principleBox}{S1 — ``Use identical sequences, layouts, terminology across the system''}
+Every page must feel like it belongs to the same application. Disparate styling, terminology, or layout confuses users who rely on established patterns.
+\end{principleBox}
+
+\begin{featureBox}{Epicure Implementation}
+\begin{itemize}[leftmargin=*]
+  \item \textbf{Unified design system}: All pages use the same Tailwind token classes (\texttt{card}, \texttt{input-field}, \texttt{eyebrow}, \texttt{font-serif}) defined once in \texttt{index.css}.
+  \item \textbf{Navbar}: Fixed top navigation appears on every page with identical layout, same link order, same font style.
+  \item \textbf{Error styling}: All error messages use \texttt{text-brand-danger} (red), same \texttt{AlertCircle} icon, same position below the field.
+  \item \textbf{Filter chips}: Same visual style used in Search, Deals, and Awards pages — same active/inactive states.
+  \item \textbf{Consistent CTA verbs}: ``Claim Deal'' (not ``Get Offer''), ``Sign In'' (not ``Log In''), ``Save'' (not ``Bookmark'' or ``Like'').
+\end{itemize}
+\end{featureBox}
+
+\subsection{S2 — Enable Shortcuts for Frequent Users}
+
+\begin{principleBox}{S2 — ``Advanced users skip steps; novices follow the full path''}
+Expert users should have accelerators that bypass steps invisible to beginners.
+\end{principleBox}
+
+\begin{featureBox}{Epicure Implementation — Keyboard Shortcut System}
+\begin{itemize}[leftmargin=*]
+  \item \textbf{Customizable Shortcut Widget}: Pressing \texttt{?} opens a full shortcut overlay listing all keyboard bindings.
+  \item \textbf{Default Shortcuts}: \texttt{/} focuses search; \texttt{g d} navigates to Deals; \texttt{g r} to Reviews; \texttt{g f} to Favourites; \texttt{Esc} closes dialogs.
+  \item \textbf{Customizable}: Users can reassign shortcuts — their preferences are persisted in \texttt{localStorage} under \texttt{epicure\_shortcuts}.
+  \item \textbf{Navbar Search}: The inline search bar (non-landing pages) allows instant query without navigating to Search page first.
+  \item \textbf{City Globe $\to$ Results}: Clicking a globe city bypasses manual typing — single interaction to filtered results.
+\end{itemize}
+\end{featureBox}
+
+\subsection{S3 — Offer Informative Feedback}
+
+\begin{featureBox}{Epicure Implementation}
+\begin{itemize}[leftmargin=*]
+  \item \textbf{Toast System}: GlobalToastContext delivers contextual messages (success/info/error) for every significant action.
+  \item \textbf{Loading Skeletons}: Search results show animated skeleton cards while results load — system communicates ``I am working''.
+  \item \textbf{Result Count}: ``\textbf{12} restaurants found'' updates instantly on every filter change — live status (N1).
+  \item \textbf{Favourites Badge}: Navbar heart badge count updates immediately on toggle — no page refresh needed.
+  \item \textbf{Claim Code}: After claiming a deal, a unique \texttt{EPC-XXXXXX} code is generated and displayed — closure through concrete evidence of completion.
+  \item \textbf{Review Character Counter}: Live \texttt{42/1000} counter updates as user types.
+\end{itemize}
+\end{featureBox}
+
+\subsection{S4 — Design Dialogs for Closure}
+
+\begin{principleBox}{S4 — ``Multi-step tasks have a clear, recognizable end state''}
+Users must never wonder ``did it work?'' Tasks conclude with explicit confirmation.
+\end{principleBox}
+
+\begin{featureBox}{Epicure Implementation}
+\begin{itemize}[leftmargin=*]
+  \item \textbf{Auth Modal}: After sign-in (any method), a green checkmark screen displays ``Welcome to Epicure. You're signed in.''
+  \item \textbf{Claim Deal}: Success screen shows the unique claim code, confirmation details (guests, date, restaurant), and a ``Done'' button.
+  \item \textbf{Reservation Wizard}: Three-step wizard ends with ``Reservation Confirmed'' and booking reference.
+  \item \textbf{Write Review}: Form collapses to a success card: ``Review submitted! Thanks [Name], your review is pending moderation.''
+\end{itemize}
+\end{featureBox}
+
+\subsection{S5 — Permit Easy Reversal of Actions}
+
+\begin{featureBox}{Epicure Implementation}
+\begin{itemize}[leftmargin=*]
+  \item \textbf{Favourite Toggle}: Heart icon is a toggle — unfavouriting is as easy as favouriting.
+  \item \textbf{Review \textit{Cancel}}: The review form has a ``Cancel'' link that collapses the form without submitting.
+  \item \textbf{Auth Back Button}: Inside the Auth modal, a ``\textlangle\; All options'' back button returns to the method picker.
+  \item \textbf{City Filter Clear}: A ``\texttimes\; Clear'' button on the city banner in Search removes the globe-selected filter.
+  \item \textbf{Reservation Wizard}: Each step has a ``Back'' button — users can revise date, party size, or time before confirming.
+\end{itemize}
+\end{featureBox}
+
+\subsection{S6 — Error Prevention \& Handling}
+
+\begin{featureBox}{Epicure Implementation}
+\begin{itemize}[leftmargin=*]
+  \item \textbf{Date Field}: \texttt{min=\{today\}} on Claim Deal date input — past dates are unselectable by design.
+  \item \textbf{Email Validation}: Checked for \texttt{@} presence before any sign-in attempt.
+  \item \textbf{Review Validation}: Stars must be selected; body $\geq$ 20 chars — errors are inline, specific, and actionable.
+  \item \textbf{Phone OTP}: 6-digit OTP validated as numeric before verification attempted — logical constraint (D3).
+  \item \textbf{Claim Form}: Name and email required; error reads ``Please enter a valid email'' not ``400 Bad Request''.
+\end{itemize}
+\end{featureBox}
+
+\subsection{S7 — Support Internal Locus of Control}
+
+\begin{featureBox}{Epicure Implementation}
+\begin{itemize}[leftmargin=*]
+  \item No page redirects without user action — Epicure never auto-navigates the user.
+  \item All modals (Auth, ClaimDeal, ReservationWizard) have a prominent \texttt{X} close button.
+  \item Font size changes are \textit{user}-driven via A−/A+ — the system never resizes text automatically.
+  \item Chatbot is a pull-based interface — it opens only when the user clicks the chat bubble.
+  \item Sign-out is always accessible from the user dropdown in the Navbar.
+\end{itemize}
+\end{featureBox}
+
+\subsection{S8 — Reduce Short-term Memory Load}
+
+\begin{principleBox}{S8 — ``Display info; don't make users remember it'' (Miller's 7±2 Law)}
+Related to Miller's Law — STM holds 7±2 chunks. Everything the user needs should be visible at the point of decision.
+\end{principleBox}
+
+\begin{featureBox}{Epicure Implementation}
+\begin{itemize}[leftmargin=*]
+  \item \textbf{Breadcrumb Navigation}: Home $\to$ Search $\to$ Restaurant Name is persistent on every restaurant detail page.
+  \item \textbf{Active Filter Chips}: Current active cuisine/price filters displayed as visible chips — no need to remember what you selected.
+  \item \textbf{City Banner}: ``Showing Middle Eastern cuisine inspired by Dubai'' displayed above search results — user doesn't need to remember what they clicked on the globe.
+  \item \textbf{Claim Deal Review}: Success screen re-displays the deal terms (discount, price, validity) alongside the claim code.
+  \item \textbf{Restaurant Header}: Rating, open/closed status, address, phone all visible simultaneously — no tab-switching needed.
+\end{itemize}
+\end{featureBox}
+
+\imagePlaceholder{Claim Deal Modal — Closure Screen with Code, Toast Notification, City Filter Banner}
+
+% ============================================================
+\section{Nielsen's 10 Usability Heuristics}
+% ============================================================
+
+\subsection{N1 — Visibility of System Status}
+
+\begin{featureBox}{Epicure Implementation}
+\begin{itemize}[leftmargin=*]
+  \item \textbf{Loading Skeleton}: Animated grey skeleton cards replace empty space while search results load.
+  \item \textbf{Result Count}:  ``\textbf{N} restaurant(s) found'' — live count, ARIA \texttt{aria-live=''polite''}.
+  \item \textbf{Button Spinners}: All async actions (Sign In, Claim Deal, Submit Review) show a spinner during processing.
+  \item \textbf{Open/Closed Dot}: Green or red dot on every restaurant card and detail page — always visible status signal.
+  \item \textbf{Reservation Wizard Steps}: Step indicator (``Step 2 of 3'') always shows current progression.
+  \item \textbf{Nav Active Highlight}: Current page's nav link has a bottom border underline in gold — \textit{``You are here''}.
+\end{itemize}
+\end{featureBox}
+
+\subsection{N2 — Match System to Real World}
+
+\begin{featureBox}{Epicure Implementation}
+\begin{itemize}[leftmargin=*]
+  \item \textbf{Language}: ``Book a Table'' not ``Schedule a Reservation Slot''; ``Claim Deal'' not ``Activate Promotion''; ``Saved'' not ``Persisted to User Profile''.
+  \item \textbf{Menu Sections}: ``Starters'', ``Mains'', ``Desserts'' — natural dining language, not database category names.
+  \item \textbf{Review Date Format}: ``Jan 2026'' not ISO timestamp \texttt{2026-01-15T00:00:00Z}.
+  \item \textbf{Price Levels}: \$, \$\$, \$\$\$, \$\$\$\$ — universal restaurant price metaphor.
+  \item \textbf{Heart Icon for Favourites}: Universally understood ``like/save'' symbol.
+\end{itemize}
+\end{featureBox}
+
+\subsection{N3 — User Control and Freedom}
+
+\begin{featureBox}{Epicure Implementation}
+\begin{itemize}[leftmargin=*]
+  \item Every modal has an \texttt{X} button AND a backdrop click to dismiss.
+  \item Review form has explicit ``Cancel'' to collapse without action.
+  \item Auth modal \textlangle All options back-button returns to method picker without resetting email.
+  \item Reservation Wizard allows back-navigation on every step.
+  \item ``Clear'' button removes the globe city filter without navigating away.
+\end{itemize}
+\end{featureBox}
+
+\subsection{N4 — Consistency and Standards}
+
+\begin{featureBox}{Epicure Implementation}
+\begin{itemize}[leftmargin=*]
+  \item Red = danger (error messages, remove actions, closed status).
+  \item Gold/brand-primary = positive CTAs (Book, Claim, Sign In, Save).
+  \item Green = success (open status, confirmation screens).
+  \item Hamburger menu on mobile, horizontal nav on desktop (platform convention).
+  \item Logo top-left always links to home (Jakob's Law — W9).
+\end{itemize}
+\end{featureBox}
+
+\subsection{N5 — Error Prevention}
+
+\begin{featureBox}{Epicure Implementation}
+\begin{itemize}[leftmargin=*]
+  \item Date pickers with \texttt{min} attribute prevent invalid past dates.
+  \item Guest count is a dropdown (1–8) not a free-text field — prevents ``99 guests''.
+  \item Email field type=\texttt{email} triggers browser-level format validation.
+  \item OTP inputs restricted to single numeric digits via regex filter.
+  \item \textbf{Password field} (Auth Modal): Uses \texttt{type=''text''} intentionally per NNG recommendation — masking hurts usability without improving security in private contexts.
+\end{itemize}
+\end{featureBox}
+
+\subsection{N6 — Recognition Rather Than Recall}
+
+\begin{featureBox}{Epicure Implementation}
+\begin{itemize}[leftmargin=*]
+  \item \textbf{Globe}: Cities labelled directly on the globe — user \textit{recognises} destination, doesn't recall city names.
+  \item \textbf{Filter Chips}: All cuisine types shown as clickable chips — no need to know what filters exist.
+  \item \textbf{Breadcrumb}: Home $\to$ Search $\to$ [Restaurant] visible at all times — no need to remember navigation path.
+  \item \textbf{Tab Labels}: ``Overview, Menu, Reviews, Hours'' are visible simultaneously — user chooses by recognising, not recalling.
+  \item \textbf{Auth Method Icons}: Email, Google logo, Phone icon — visual recognition of authentication method.
+\end{itemize}
+\end{featureBox}
+
+\subsection{N7 — Flexibility and Efficiency of Use}
+
+\begin{featureBox}{Epicure Implementation}
+\begin{itemize}[leftmargin=*]
+  \item \textbf{Novice path}: Landing page $\to$ Browse categories $\to$ Click restaurant — no keyboard knowledge needed.
+  \item \textbf{Expert path}: Press \texttt{/} to focus search $\to$ Type query $\to$ Enter — 3 actions from anywhere.
+  \item \textbf{Customizable Shortcuts}: Advanced users can reassign keyboard shortcuts to match their mental model.
+  \item \textbf{Globe Filter}: Expert shortcut — click a globe city to instantly filter results.
+  \item \textbf{Grid/List Toggle}: Power users switch to list view for denser information scanning.
+\end{itemize}
+\end{featureBox}
+
+\subsection{N8 — Aesthetic and Minimalist Design}
+
+\begin{featureBox}{Epicure Implementation}
+\begin{itemize}[leftmargin=*]
+  \item Only restaurant name, cuisine, rating, distance, and status shown on cards — no redundant information clutter.
+  \item Open/Closed represented as a single dot (not a text badge) — maximum information, minimum visual noise.
+  \item The ``Discover'' and ``Open Tonight'' nav items were merged into a single ``Discover'' page.
+  \item Progressive Disclosure (ShowMoreGrid): Only 6 results visible initially — the rest blur into view, reducing decision overload (Hick's Law).
+  \item Generous white space throughout — cream-coloured backgrounds with card surfaces floating above.
+\end{itemize}
+\end{featureBox}
+
+\subsection{N9 — Help Users Recover from Errors}
+
+\begin{featureBox}{Epicure Implementation}
+\begin{itemize}[leftmargin=*]
+  \item Error messages are positioned inline below the specific field: ``Please enter a valid email address.''
+  \item Review error: ``Please write at least 20 characters'' — specific minimum, actionable guidance.
+  \item Auth error: ``Please enter your password'' — field-level reference, not a generic failure.
+  \item 404 Restaurant Page: Custom not-found screen with ``Back to Search'' button — never a dead end.
+\end{itemize}
+\end{featureBox}
+
+\subsection{N10 — Help and Documentation}
+
+\begin{featureBox}{Epicure Implementation — Docs Page}
+\begin{itemize}[leftmargin=*]
+  \item A dedicated \textbf{/docs} page provides structured task-based help (not system architecture).
+  \item Keyboard shortcut reference card accessible via \texttt{?} key — \textit{in context}.
+  \item The inline \textbf{Chatbot} (bottom-right) answers natural language queries about using the application.
+  \item Help is non-blocking — the chatbot and Docs page open without interrupting the user's current task.
+\end{itemize}
+\end{featureBox}
+
+\imagePlaceholder{Navbar — Active State, Search, A-/A+ Font Controls, User Avatar Dropdown}
+
+% ============================================================
+\section{Gestalt Psychological Principles}
+% ============================================================
+
+\begin{principleBox}{Gestalt Overview}
+Gestalt psychology explains how the human visual system organises elements into wholes. The brain perceives \textit{groups}, \textit{figures}, \textit{paths}, and \textit{completion} before it perceives \textit{individual elements}.
+\end{principleBox}
+
+\subsection{G2 — Common Region: Cards as Grouping Containers}
+
+\begin{featureBox}{Epicure Implementation}
+Restaurant data (image, name, rating, tags, status) is enclosed within a \textbf{card} — a bordered, shadowed container. The card creates a ``common region'' that signals to the brain: \textit{``all of this belongs to one restaurant''}. This is used in: Search results, Deals, Awards, Favourites, Reviews, and the landing page featured section.
+\end{featureBox}
+
+\subsection{G3 — Proximity: Grouping Related Information}
+
+\begin{featureBox}{Epicure Implementation}
+\begin{itemize}[leftmargin=*]
+  \item Restaurant name and cuisine type are vertically adjacent with no gap between them — perceived as one unit.
+  \item Distance and opening time are grouped with a horizontal flex layout, separated from the ratings block above by a gap.
+  \item Claim form fields (Name, Email, Phone) are grouped before the Date/Guests row — proximity signals ``personal info'' vs. ``booking info''.
+  \item Nav links are spaced \texttt{gap-5} from each other but tight within the group — separating navigation from auth actions.
+\end{itemize}
+\end{featureBox}
+
+\subsection{G6 — Similarity: Same Style = Same Function}
+
+\begin{featureBox}{Epicure Implementation}
+\begin{itemize}[leftmargin=*]
+  \item All nav links share identical \texttt{font-serif tracking-widest uppercase} styling — visual similarity signals ``these all navigate''.
+  \item All filter chips share the same border/background style — similarity signals ``these all filter''.
+  \item All gold solid buttons (\texttt{bg-brand-primary text-white}) signal primary CTA throughout the entire app.
+  \item All deal-tag badges (Flash/Weekend/Lunch/Members) share the same capsule shape — same category of label.
+\end{itemize}
+\end{featureBox}
+
+\subsection{G7 — Figure and Ground: Modal Focus}
+
+\begin{featureBox}{Epicure Implementation}
+\begin{itemize}[leftmargin=*]
+  \item The Auth Modal, Claim Deal Modal, and Reservation Wizard all use \texttt{backdrop-blur-sm} + \texttt{bg-ink-primary/20} on the screen behind them. The brain immediately separates the modal (figure) from the blurred application (ground).
+  \item This leverages pre-attentive processing — users don't have to read instructions to understand they should focus on the modal.
+\end{itemize}
+\end{featureBox}
+
+\subsection{G1 — Closure: Skeleton Screens \& Progressive Reveal}
+
+\begin{featureBox}{Epicure Implementation}
+\begin{itemize}[leftmargin=*]
+  \item Loading skeleton cards use animated grey rectangles representing the eventual card structure. The brain uses \textbf{closure} to perceive a complete card — reducing perceived wait time.
+  \item The ``ShowMoreGrid'' blurred ghost peek leverages closure: partial images and text below the fold signal ``there is more here'' — the brain completes the pattern.
+\end{itemize}
+\end{featureBox}
+
+\subsection{G8 — Continuity: Horizontal Tab Navigation}
+
+\begin{featureBox}{Epicure Implementation}
+The restaurant detail page tabs (Overview $\to$ Menu $\to$ Reviews $\to$ Hours) are arranged on a single horizontal baseline with a bottom border line connecting them. The brain perceives these as a \textit{continuous horizontal flow} — knowing more tabs exist conceptually in the same line, not as independent buttons.
+\end{featureBox}
+
+\subsection{G4 — Common Fate: Carousel Motion}
+
+\begin{featureBox}{Epicure Implementation}
+The hero image carousel in RestaurantPage transitions all image-layer divs together with a unified CSS \texttt{transition-opacity duration-500}. When an image fades in, the gradient overlay, indicators, and image all animate as one unit — perceived as a single moving group.
+\end{featureBox}
+
+\subsection{G5 — Symmetry: Hero and Grid Layouts}
+
+\begin{featureBox}{Epicure Implementation}
+\begin{itemize}[leftmargin=*]
+  \item The landing page hero section is symmetrically centred — logo, headline, subheadline, and search bar on a single vertical axis.
+  \item The 3-column restaurant card grid on Search/Deals/Awards creates a symmetrical, stable composition that is calm and professional.
+\end{itemize}
+\end{featureBox}
+
+\imagePlaceholder{Search Results Grid — Gestalt Common Region (Cards), Proximity, Similarity, Continuity}
+
+% ============================================================
+\section{Design Laws}
+% ============================================================
+
+\subsection{L3 — Fitts' Law: Target Size and Position}
+
+\begin{principleBox}{L3 Fitts' Law — $MT = a + b \cdot \log_2(2A/W)$}
+Click time is proportional to distance and inversely proportional to target size. Large, nearby targets are fastest. Destructive actions should be small and distant.
+\end{principleBox}
+
+\begin{featureBox}{Epicure Implementation}
+\begin{itemize}[leftmargin=*]
+  \item \textbf{``Book a Table'' CTA}: Full-width \texttt{size=''lg''} button in the sidebar — maximum width, minimum click distance.
+  \item \textbf{Claim Deal button}: Full-width gold button at the bottom of every deal card.
+  \item \textbf{Heart icon}: 32px touchable square (\texttt{w-8 h-8}) — above Apple's 44px recommendation for large finger gaps but designed for desktop precision.
+  \item \textbf{Sign Out}: Buried inside a dropdown, smaller font than primary actions — destructive action is deliberately de-emphasised.
+  \item \textbf{``Clear'' filter}: Small link-style button — clearing a filter is a secondary, non-destructive action.
+  \item \textbf{Globe cities}: City markers are large enough to click accurately; labelled on hover.
+\end{itemize}
+\end{featureBox}
+
+\subsection{L4 — Hick's Law: Minimizing Decision Time}
+
+\begin{principleBox}{L4 Hick's Law — Decision time grows logarithmically with choices}
+More options = longer decision time. Use progressive disclosure and categorisation.
+\end{principleBox}
+
+\begin{featureBox}{Epicure Implementation}
+\begin{itemize}[leftmargin=*]
+  \item \textbf{ShowMoreGrid}: Only 6 restaurants shown initially — Hick's Law applied directly. ``Discover More'' reveals all without overwhelming the initial view.
+  \item \textbf{Filter Chips}: Cuisine types presented as chips rather than a mega-menu of all 200+ possible datasets.
+  \item \textbf{Auth Method Picker}: Only 3 options (Email, Google, Phone) — not a 10-option signup form.
+  \item \textbf{Globe Filter}: Clicking Dubai shows only Middle Eastern restaurants — category pre-selection reduces choices before the user even types.
+  \item \textbf{Nav Items}: 5 navigation links (\textit{Discover, Deals, Reviews, Awards, Help}) — well within Hick's decision range.
+\end{itemize}
+\end{featureBox}
+
+\subsection{L1 — Miller's Law (7$\pm$2): Chunking Information}
+
+\begin{featureBox}{Epicure Implementation}
+\begin{itemize}[leftmargin=*]
+  \item \textbf{Reservation Wizard}: 3 steps (Party, DateTime, Confirm) — well under 7.
+  \item \textbf{Navigation}: 5 visible links — within STM capacity.
+  \item \textbf{ShowMoreGrid}: Initial 6 cards — 1 inside the 7$\pm$2 window.
+  \item \textbf{Deal tags}: 4 categories (Flash, Weekend, Lunch, Members) — chunked classification.
+  \item \textbf{Review categories}: 5 breadth stars — 1-to-5 is easy to hold in STM.
+\end{itemize}
+\end{featureBox}
+
+\subsection{L2 — Primacy \& Recency: Strategic Item Placement}
+
+\begin{featureBox}{Epicure Implementation}
+\begin{itemize}[leftmargin=*]
+  \item \textbf{Landing Page Hero}: The most critical call-to-action (``Discover Restaurants'' search) is placed \textit{first} — capturing the Primacy effect.
+  \item \textbf{Navbar}: ``Discover'' is the first nav link (Primacy); ``Help'' is the last (Recency as an appropriate end-of-experience item).
+  \item \textbf{Restaurant Cards}: Restaurant name (most important) at top; scarcity badge (urgency trigger) at bottom — leveraging both effects on a single card.
+\end{itemize}
+\end{featureBox}
+
+\subsection{L7 — Zipf's Principle of Least Effort}
+
+\begin{featureBox}{Epicure Implementation}
+\begin{itemize}[leftmargin=*]
+  \item \textbf{Globe-to-Results}: One click on a globe city triggers cuisine-filtered search — maximum output, minimum input.
+  \item \textbf{User Session Pre-fill}: When signed in, the Claim Deal form auto-populates Name and Email from the session context — Zipf's smart defaults.
+  \item \textbf{Single-click Favourite}: One click on the heart icon saves a restaurant — the most common action has the fewest clicks.
+  \item \textbf{Location Dropdown}: Common cities listed; ``Nearby'' is the first option for geographic convenience.
+\end{itemize}
+\end{featureBox}
+
+\subsection{L8 — Jakob's Law: Convention Compliance}
+
+\begin{featureBox}{Epicure Implementation}
+\begin{itemize}[leftmargin=*]
+  \item Logo top-left links to homepage (universal convention).
+  \item Navigation across the top (desktop) and hamburger on mobile.
+  \item Heart icon for save/favourite (expected from Instagram, Twitter, Yelp, TripAdvisor).
+  \item Search bar at top, prominent.
+  \item Footer (planned) would contain: Contact, Privacy Policy, Social links.
+  \item Gold star for ratings — universal 5-star convention from Google, Yelp, Amazon.
+\end{itemize}
+\end{featureBox}
+
+\subsection{L9 — Tesler's Law: Moving Complexity to the System}
+
+\begin{featureBox}{Epicure Implementation}
+\begin{itemize}[leftmargin=*]
+  \item \textbf{City-to-Cuisine Mapping}: The \texttt{cuisineForCity()} function absorbs the complexity of knowing which city corresponds to which cuisine type — user just clicks a globe dot.
+  \item \textbf{Initials Generation}: \texttt{toInitials(name, email)} automatically derives avatar initials — user enters their name once, the system generates the display everywhere.
+  \item \textbf{Claim Code Generation}: \texttt{genCode()} generates a unique alphanumeric claim code — user gets a booking reference without ever seeing the underlying ID.
+  \item \textbf{Open/Closed Detection}: System derives open/closed from stored hours — user never calculates this manually.
+\end{itemize}
+\end{featureBox}
+
+\subsection{L10 — Raskin's 3 Laws}
+
+\begin{featureBox}{Epicure Implementation}
+\begin{itemize}[leftmargin=*]
+  \item \textbf{Law 1 — Don't harm work}: Favourites persisted to \texttt{localStorage} — survive page refresh. Session data in \texttt{sessionStorage} — safely scoped. Reservation requires explicit confirmation before committing.
+  \item \textbf{Law 2 — Don't waste time}: City filter auto-applied from globe — no re-typing. User details pre-filled in Claim Deal form from session. Smart defaults for guest count (2 — the most common booking size).
+  \item \textbf{Law 3 — Be humane}: Font size controls for accessibility. Plain-language error messages. The chatbot addresses users by their signed-in name. The review form shows the user their character count in real time — respects cognitive limits.
+\end{itemize}
+\end{featureBox}
+
+\subsection{L6 — Pareto Principle (80/20)}
+
+\begin{featureBox}{Epicure Implementation}
+The 20\% of features covering 80\% of user needs are front-and-centre:
+\begin{enumerate}[leftmargin=*, label=\arabic*.]
+  \item \textbf{Search \& Filter} — most used feature, available from Navbar on every page.
+  \item \textbf{Restaurant Detail} — direct card click; zero intermediate steps.
+  \item \textbf{Save Favourite} — one-click heart on card or detail page.
+  \item \textbf{Book a Table} — large sidebar CTA on restaurant page.
+  \item \textbf{Claim Deal} — gold button on Deals page.
+\end{enumerate}
+Secondary features (keyboard shortcuts, font resize, detailed docs) are available but don't clutter the primary experience.
+\end{featureBox}
+
+\subsection{L5 — Power Law of Practice}
+
+\begin{featureBox}{Epicure Implementation}
+\begin{itemize}[leftmargin=*]
+  \item The keyboard shortcut system caters to the Power Law: new users rely on menu clicks (slow), but with practice, the same tasks take seconds via \texttt{/} search, \texttt{g d} navigation, and \texttt{Esc} dismissal.
+  \item The shortcut overlay (\texttt{?}) helps users \textit{discover} shortcuts before practice ingrains them.
+  \item Customizable shortcuts allow the expert user to re-assign bindings as their own usage patterns evolve.
+\end{itemize}
+\end{featureBox}
+
+\imagePlaceholder{Restaurant Detail Page — Tabs (Continuity), Sidebar CTA (Fitts'), Breadcrumb (S8)}
+
+% ============================================================
+\section{Psychology \& Behavioral Principles}
+% ============================================================
+
+\subsection{P1 — Aesthetic Usability Effect}
+
+\begin{principleBox}{P1 — ``Attractive designs are perceived as more usable''}
+Positive aesthetic feelings reduce friction and increase tolerance for minor usability issues.
+\end{principleBox}
+
+\begin{featureBox}{Epicure Implementation}
+\begin{itemize}[leftmargin=*]
+  \item \textbf{Typography}: Google Fonts ``Cormorant Garamond'' (serif, luxury feel) combined with ``Inter'' (clean, legible sans-serif) — premium typographic pairing.
+  \item \textbf{Color Palette}: Black/gold/cream — evokes fine dining, luxury, sophistication (see Color Psychology P8).
+  \item \textbf{Glassmorphism Effects}: Navbar uses \texttt{backdrop-blur-md} — contemporary premium UI treatment.
+  \item \textbf{Micro-animations}: Card scale on hover (\texttt{hover:-translate-y-0.5}), image zoom (\texttt{group-hover:scale-103}), heart fill transition — every interaction feels alive.
+  \item \textbf{Hero Images}: High-quality Unsplash food photography on every card and detail page — Visceral Reaction (P3).
+\end{itemize}
+\end{featureBox}
+
+\subsection{P3 — Visceral Reactions: First Impressions}
+
+\begin{featureBox}{Epicure Implementation}
+\begin{itemize}[leftmargin=*]
+  \item The landing page presents a full-screen hero with a 3D interactive globe and a bold headline: \textit{``Where Every Meal Becomes a Memory''} — emotional, aspirational language designed to trigger an immediate positive reaction.
+  \item High-resolution hero images on restaurant cards trigger appetite (the Proust effect) — food imagery is pre-attentively processed before any text is read.
+  \item The gold-on-dark color scheme of the landing page creates instant luxury association.
+\end{itemize}
+\end{featureBox}
+
+\subsection{P2 — Von Restorff Effect: Isolation and Distinction}
+
+\begin{principleBox}{P2 — ``Distinctive items are remembered better''}
+One thing that stands out from the rest is remembered. Making everything stand out means nothing does.
+\end{principleBox}
+
+\begin{featureBox}{Epicure Implementation}
+\begin{itemize}[leftmargin=*]
+  \item \textbf{Chef's Specials}: Highlighted with a \texttt{bg-brand-light/20} card background and a \faFire\ icon — distinct within the menu list.
+  \item \textbf{Flash Deal Tag}: Red badge (\texttt{bg-red-50 border-red-200}) isolated against the white card — scarcity item stands out.
+  \item \textbf{Scarcity Badges}: ``Only 3 tables left tonight'' badge is styled differently from all other tags.
+  \item \textbf{``Acclaimed'' Badge}: Gold badge on popular restaurants is distinct from the green ``Trending'' badge — Von Restorff ensures each badge retains its meaning.
+  \item \textbf{Claims Code}: Monospace 3xl font in a distinct beige box — the code visually dominates the success screen.
+\end{itemize}
+\end{featureBox}
+
+\subsection{P4 — Dual-Coding Theory}
+
+\begin{principleBox}{P4 — ``Words + images together = stronger encoding in memory''}
+The visual (non-verbal) and verbal memory systems together create stronger recall.
+\end{principleBox}
+
+\begin{featureBox}{Epicure Implementation}
+\begin{itemize}[leftmargin=*]
+  \item \textbf{Restaurant Cards}: Name (text) + Hero image (visual) — both encode the restaurant identity simultaneously.
+  \item \textbf{Menu Items}: Item name + description (verbal) — in menu tab.
+  \item \textbf{Error Messages}: Error icon (\texttt{AlertCircle}) + error text — dual channel encoding.
+  \item \textbf{Auth Success}: Checkmark icon (\texttt{Check}) + ``Welcome to Epicure'' text.
+  \item \textbf{Deal Tags}: Badge icon + label text (``Flash'', ``Members'') — visual badge + verbal label together.
+  \item \textbf{Globe}: Visual globe geography + text city labels — spatial + verbal encoding of location.
+\end{itemize}
+\end{featureBox}
+
+\subsection{P5 — Cialdini's 6 Principles of Persuasion}
+
+\begin{principleBox}{P5 Cialdini — ``RALSSC: Reciprocity, Authority, Liking, Social Proof, Scarcity, Commitment''}
+\end{principleBox}
+
+\begin{featureBox}{Cialdini Principle Mapping in Epicure}
+\begin{enumerate}[leftmargin=*, label=\textbf{\arabic*.}]
+  \item \textbf{Social Proof}: Star ratings (4.7 \faIcon{star}) + review count (``2,400 reviews'') on every card. The Reviews page aggregates community opinions. ``Acclaimed'' and ``Trending'' badges signal peer validation.
+  \item \textbf{Authority}: Award badges (``Michelin-starred'', ``James Beard Winner'') on Cards and Restaurant Pages. The Awards page features curated recognition. Verified diner badges on reviews.
+  \item \textbf{Scarcity}: ``Only 3 tables left tonight'' and ``Only 4 spots left'' on Deals — FOMO triggers. Countdown timers on Flash deals. ``Flash'' deal tag — implies limited time window.
+  \item \textbf{Commitment/Consistency}: Favouriting a restaurant (small commitment) leads naturally to booking (larger commitment). Claiming a deal generates a code — creates a behavioural commitment to attend.
+  \item \textbf{Liking}: The brand voice is warm, educated, and aspirational — ``Where Every Meal Becomes a Memory''. Personalisation (user name in review confirmation, chatbot address) creates liking.
+  \item \textbf{Reciprocity}: The application provides genuine value (rich restaurant data, deals, awards curation) before asking for sign-in — user can explore fully without creating an account.
+\end{enumerate}
+\end{featureBox}
+
+\subsection{P6 — Mental Models}
+
+\begin{featureBox}{Epicure Implementation}
+\begin{itemize}[leftmargin=*]
+  \item \textbf{Familiar Restaurant Discovery Metaphor}: Epicure follows the established TripAdvisor/Yelp/Google Maps mental model — users immediately know how to search, filter, and read reviews.
+  \item \textbf{Globe as World Map}: The interactive globe leverages the universal mental model of geography — users know clicking a region filters by that region.
+  \item \textbf{Shopping Cart $\to$ Heart}: The favourites system uses the heart save-icon mental model from Instagram and Pinterest.
+  \item \textbf{Wizard Flows}: Step-by-step reservation mirrors hotel booking mental models from Booking.com.
+  \item \textbf{No model violations}: The navbar never disappears; the logo always goes home; the search always searches — zero surprises.
+\end{itemize}
+\end{featureBox}
+
+\subsection{P7 — Skeuomorphism}
+
+\begin{featureBox}{Epicure Implementation}
+\begin{itemize}[leftmargin=*]
+  \item \textbf{Deal Card Tag}: The physical ``tag'' shape on deal cards mimics a physical price tag attached to an item.
+  \item \textbf{Heart for Favourite}: Derived from the physical act of placing a bookmark in a physical restaurant guide.
+  \item \textbf{Star Rating}: Mimics the star system from physical restaurant review guides (Michelin stars — 1 to 3 stars).
+  \item \textbf{Globe / Map}: The 3D globe skeuomorphically represents physical navigation — ``I'm looking at a map to choose a destination''.
+\end{itemize}
+\end{featureBox}
+
+\subsection{P8 — Color Psychology}
+
+\begin{featureBox}{Epicure Color Choices and Rationale}
+\begin{center}
+\begin{tabularx}{\linewidth}{>{\bfseries}l l X}
+\toprule
+Color & Code & Psychological Effect \\
+\midrule
+Black / Dark Ink & \texttt{\#1A1008} & Sophistication, luxury, authority — fine dining connotation \\
+Gold & \texttt{\#B8860B} & Prestige, warmth, culinary excellence — Michelin star association \\
+Cream / Ivory & \texttt{\#FAF5EB} & Purity, warmth, appetite stimulation, editorial cleanliness \\
+Emerald Green & \texttt{emerald-500} & Open status, success confirmation, health/freshness \\
+Red & \texttt{red-500} & Closed status, error messages, Flash deal urgency \\
+Steel Blue & \texttt{hcilight} & Trust (auth forms, documentation links) \\
+\bottomrule
+\end{tabularx}
+\end{center}
+Note: Color is \textit{never} the only differentiator in Epicure — every status (open/closed) also has text/icon confirmation, satisfying U4 (Perceptible Information) and colour-blindness accessibility.
+\end{featureBox}
+
+\imagePlaceholder{Deals Page — Von Restorff Flash Badge, Scarcity Indicator, ClaimDeal Modal Success}
+
+% ============================================================
+\section{Universal Design — 7 Principles}
+% ============================================================
+
+\subsection{U1 — Equitable Use}
+
+\begin{featureBox}{Epicure Implementation}
+\begin{itemize}[leftmargin=*]
+  \item All features are accessible to both authenticated and unauthenticated users (browsing, searching, viewing menus is fully open).
+  \item The ``Write a Review'' prompt shown to non-authenticated users says ``Sign in to write a review'' — equivalent access pathway (not a hidden wall).
+  \item Font scaling (A−/A+) allows elderly or low-vision users to customise their experience without specialist tools.
+\end{itemize}
+\end{featureBox}
+
+\subsection{U2 — Flexibility in Use}
+
+\begin{featureBox}{Epicure Implementation}
+\begin{itemize}[leftmargin=*]
+  \item \textbf{Keyboard navigation}: All form fields, modals, dropdown menus accessible via Tab focus; visible focus ring (\texttt{focus-visible:ring-2 focus-visible:ring-brand-primary}).
+  \item \textbf{Grid/List toggle}: Users can switch between dense list and visual grid based on their cognitive preference.
+  \item \textbf{Responsive design}: Mobile-first Tailwind layout adapts to any screen size — same content, different layout.
+  \item \textbf{Globe + Search}: Two parallel methods to discover restaurants for different interaction styles.
+\end{itemize}
+\end{featureBox}
+
+\subsection{U3 — Simple and Intuitive Use}
+
+\begin{featureBox}{Epicure Implementation}
+\begin{itemize}[leftmargin=*]
+  \item Real-world language throughout (N2) — no technical terms exposed to users.
+  \item Step indicators in Reservation Wizard guide users of any background through the booking process.
+  \item The Docs page provides full `Getting Started' and `Feature Guide' sections for new users.
+  \item ``6 results initially, discover more'' is self-explanatory — the blurred peek visually communicates the concept without text.
+\end{itemize}
+\end{featureBox}
+
+\subsection{U4 — Perceptible Information}
+
+\begin{featureBox}{Epicure Implementation (Accessibility)}
+\begin{itemize}[leftmargin=*]
+  \item \textbf{Alt text}: All \texttt{<img>} tags have meaningful \texttt{alt} attributes (e.g., \textit{``Interior or food photo of Sakura Omakase''}).
+  \item \textbf{Skip Navigation}: \texttt{sr-only focus:not-sr-only} skip link at top of Navbar — screen reader users jump to main content.
+  \item \textbf{ARIA Labels}: All icon buttons have \texttt{aria-label} (e.g., \textit{``Save restaurant'', ``Previous image'', ``Decrease font size''}).
+  \item \textbf{ARIA Live Region}: Result count uses \texttt{aria-live=''polite''} — screen reader announces new result count on filter change.
+  \item \textbf{ARIA Roles}: \texttt{role=''tab''}, \texttt{role=''tablist''}, \texttt{role=''tabpanel''} on restaurant page tabs.
+  \item \textbf{Colour redundancy}: Open shown as green dot + ``Open · Closes 23:00'' text; Closed as red dot + ``Closed'' text.
+  \item \textbf{Link text}: Navigation links have descriptive text, not ``click here''.
+\end{itemize}
+\end{featureBox}
+
+\subsection{U5 — Tolerance for Error}
+
+\begin{featureBox}{Epicure Implementation}
+\begin{itemize}[leftmargin=*]
+  \item Irreversible actions (booking, claiming) require an explicit confirmation step.
+  \item Favouriting is reversible with one click — no destructive consequences.
+  \item The Claim Deal form validates before submission — errors prevented before irreversible network action.
+  \item Auth modal can be dismissed at any step without creating a partial account.
+\end{itemize}
+\end{featureBox}
+
+\subsection{U6 — Low Physical Effort}
+
+\begin{featureBox}{Epicure Implementation}
+\begin{itemize}[leftmargin=*]
+  \item Keyboard shortcuts minimise repeated mouse travel (Power Law of Practice; S2).
+  \item Full-width CTAs reduce precise pointing requirement on small screens.
+  \item Session pre-fill in Claim Deal form eliminates re-typing contact details for signed-in users.
+  \item Font size controls prevent users needing browser zoom settings or OS-level accessibility tools.
+\end{itemize}
+\end{featureBox}
+
+\subsection{U7 — Size and Space}
+
+\begin{featureBox}{Epicure Implementation}
+\begin{itemize}[leftmargin=*]
+  \item All interactive elements are \texttt{min-h-9} (36px) on desktop and styled with \texttt{p-4} padding — approaching Apple's 44px HIG guideline.
+  \item Card images are large (192px height) — easy to tap on mobile.
+  \item The filter chip buttons use \texttt{py-1.5 px-4} — substantial touch area.
+  \item The chatbot trigger button is a fixed 56px$\times$56px floating button in the bottom-right — optimal thumb-zone placement on mobile.
+\end{itemize}
+\end{featureBox}
+
+\imagePlaceholder{Auth Modal — Sign In Steps, Accessible Focus Rings, ARIA Labels}
+
+% ============================================================
+\section{Interaction Styles}
+% ============================================================
+
+\begin{principleBox}{Interaction Style Mix in Epicure}
+A mature application serves multiple user types through multiple interaction styles simultaneously. Epicure intentionally implements all five interaction styles.
+\end{principleBox}
+
+\begin{center}
+\begin{tabularx}{\linewidth}{>{\bfseries}l l X}
+\toprule
+Style & Epicure Feature & Rationale \\
+\midrule
+I2. Form Fill-In & Search form, Auth modal, Claim Deal, Review Writer & Data entry with validation; recognition-based field labels \\
+I3. Menu Selection & Filter chips, Cuisine/Price pills, Guest count dropdown, Auth method picker & Reduces recall; shows all options; structured decision making \\
+I4. Direct Manipulation & Globe click, tab switching, image carousel, heart toggle, star picker & Immediate visual feedback; reversible; no complex syntax \\
+I2+I3 Hybrid & Reservation Wizard & Structured form + dropdown menus; ideal for infrequent complex tasks \\
+I5. Natural Language & Chatbot (bottom-right) & Rule-based NL interface; demonstrates NL interaction concept \\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+\subsection{I4 — Direct Manipulation Highlights}
+
+\begin{featureBox}{Epicure Implementation}
+\begin{itemize}[leftmargin=*]
+  \item \textbf{Globe}: Users directly rotate/click the 3D globe — physical metaphor of spinning a globe to choose a destination.
+  \item \textbf{Image Carousel}: Clicking Left/Right chevrons directly manipulates which image is visible — immediate visual response.
+  \item \textbf{Heart Toggle}: Direct click on the heart icon — fills/unfills with animation, no intermediary step.
+  \item \textbf{Star Picker (Reviews)}: Hovering stars creates live preview; clicking selects — direct manipulation of a rating object.
+  \item \textbf{Filter Chips}: Clicking a chip immediately adds/removes it from the active filter — results update instantly without any ``Apply'' button (eliminating an unnecessary step — Zipf's Law).
+\end{itemize}
+\end{featureBox}
+
+\imagePlaceholder{Write-a-Review Panel — Star Picker Direct Manipulation, Form Validation}
+
+% ============================================================
+\section{Web Usability Guidelines (Krug / NNG)}
+% ============================================================
+
+\subsection{W1 — Don't Make Users Think}
+
+\begin{featureBox}{Epicure Implementation}
+\begin{itemize}[leftmargin=*]
+  \item Every navigation label is its own clear instruction: ``Discover'' means browse, ``Deals'' means offers, ``Help'' means documentation.
+  \item The two most important actions on the landing hero — \textit{search} and \textit{location} — require zero explanation.
+  \item F-pattern design is respected: Epicure logo top-left; navigation top-center; search top-right area; key cards left-aligned.
+\end{itemize}
+\end{featureBox}
+
+\subsection{W2 — Don't Squander Patience}
+
+\begin{featureBox}{Epicure Implementation}
+\begin{itemize}[leftmargin=*]
+  \item \textbf{No sign-in wall}: Users can browse, search, filter, read menus, and view reviews without creating an account.
+  \item \textbf{Zero-step discovery}: The landing page immediately presents featured restaurants and the globe — value delivered before any action is taken.
+  \item Sign-in is only prompted for actions that genuinely require identity (writing a review, claiming a deal).
+\end{itemize}
+\end{featureBox}
+
+\subsection{W3 — Manage Attention}
+
+\begin{featureBox}{Epicure Implementation}
+\begin{itemize}[leftmargin=*]
+  \item Visual hierarchy on every card: image (largest) $\to$ restaurant name (bold) $\to$ cuisine (muted) $\to$ rating (stars) $\to$ tags (small chips).
+  \item The Deals page uses the Flash badge's red colour to immediately draw the eye to the most urgent offers.
+  \item Static images (not autoplay video) maintain attention without hijacking it.
+  \item ``Above the fold'' on Search page: filter bar + first 6 cards fully visible before scroll.
+\end{itemize}
+\end{featureBox}
+
+\subsection{W4 — Feature Exposure}
+
+\begin{featureBox}{Epicure Implementation}
+\begin{itemize}[leftmargin=*]
+  \item All 5 main navigation sections are visible without scrolling.
+  \item Globe is the dominant element on the landing page — immediately draws users to interact with location filtering.
+  \item The font resize (A−/A+) control is visible directly in the navbar — does not require going to a settings page.
+  \item Keyboard shortcut trigger (\texttt{?}) is shown in the Docs page \textit{and} as a floating hint — discoverability.
+\end{itemize}
+\end{featureBox}
+
+\subsection{W5 — Effective Writing}
+
+\begin{featureBox}{Epicure Implementation}
+\begin{itemize}[leftmargin=*]
+  \item Headline: \textit{``Where Every Meal Becomes a Memory''} — 6 words, emotionally resonant, no jargon.
+  \item CTA: \textit{``Discover Restaurants''} — direct imperative, describes outcome.
+  \item Deal tag: \textit{``Chef's Table Tuesday — 20\% Off''} — front-loaded with who, when, and what.
+  \item Error: \textit{``Please enter a valid email address''} — plain language, specific action.
+  \item No promotional fluff: \textit{``Claim Deal''} not \textit{``Unlock Your Culinary Adventure''}.
+\end{itemize}
+\end{featureBox}
+
+\subsection{W6 — Strive for Simplicity}
+
+\begin{featureBox}{Epicure Implementation}
+\begin{itemize}[leftmargin=*]
+  \item The redundant ``Open Tonight'' navigation link was removed — consolidated into a single ``Discover'' page with open/closed filtering.
+  \item Open/Closed status reduced from text badge to a single coloured dot (green = open, red = closed).
+  \item ShowMoreGrid hides 80\% of results behind a single button — initial view is simple; complexity is progressive.
+\end{itemize}
+\end{featureBox}
+
+\subsection{W7 — Use White Space}
+
+\begin{featureBox}{Epicure Implementation}
+\begin{itemize}[leftmargin=*]
+  \item Cards have \texttt{p-5} (20px) internal padding — content breathes within the card.
+  \item Section headers have \texttt{py-12} (48px) top/bottom padding — spacious, editorial feel.
+  \item The cream background (\texttt{bg-cream-base}) provides effective ``white space'' between all card sections.
+  \item Gap between filter chips (\texttt{gap-2}), gap between cards (\texttt{gap-6}), gap between nav links (\texttt{gap-5}) are all intentionally defined.
+\end{itemize}
+\end{featureBox}
+
+\subsection{W8 — Visible Language}
+
+\begin{featureBox}{Epicure Implementation (Organize, Economize, Communicate)}
+\begin{itemize}[leftmargin=*]
+  \item \textbf{Organize}: Consistent card structure in the same order on every page — image, name, rating, meta, tags.
+  \item \textbf{Economize}: Two typefaces only (Cormorant Garamond serif + Inter sans); three size scale levels (xl, lg, sm).
+  \item \textbf{Communicate}: \texttt{eyebrow} class for section labels; \texttt{font-semibold} for titles; \texttt{text-ink-muted} for secondary text — a clear 3-level typographic hierarchy.
+\end{itemize}
+\end{featureBox}
+
+\subsection{W9 — Conventions Are Friends}
+
+\begin{featureBox}{Epicure Implementation}
+No convention was violated for novelty's sake:
+\begin{itemize}[leftmargin=*]
+  \item Logo top-left links to home.
+  \item Heart saves items (Instagram, Twitter, Pinterest mental model).
+  \item Five stars for ratings (Yelp, Google, Amazon).
+  \item Modal with X button and dark overlay backdrop (every SaaS app).
+  \item Hamburger menu expands to vertical link list on mobile.
+\end{itemize}
+\end{featureBox}
+
+\imagePlaceholder{Deals Page Full View — ShowMoreGrid, Blurred Ghost Peek, Filter Tags}
+
+% ============================================================
+\section{User Support Systems}
+% ============================================================
+
+\begin{principleBox}{User Support — AACRFU Framework}
+Good user support is \textbf{Available, Accurate, Complete, Robust, Flexible, Unobtrusive}.
+\end{principleBox}
+
+\subsection{SP1 \& SP3 — Availability and Unobtrusiveness: The Chatbot}
+
+\begin{featureBox}{Epicure Chatbot — Bottom-Right Persistent Assistant}
+\begin{itemize}[leftmargin=*]
+  \item The chatbot bubble is always visible in the bottom-right corner on every page — \textit{Available} (SP1).
+  \item It does not auto-open, auto-animate beyond a subtle pulse, or interrupt the user's task — \textit{Unobtrusive} (SP3).
+  \item The chat window opens in a popup, not a page redirect — user's current context is preserved (SP3).
+\end{itemize}
+\end{featureBox}
+
+\subsection{SP4 — Flexibility: Multi-mode Help System}
+
+\begin{featureBox}{Epicure Implementation — Multiple Help Channels}
+\begin{center}
+\begin{tabularx}{\linewidth}{>{\bfseries}l l X}
+\toprule
+Help Type & Epicure Feature & Target User \\
+\midrule
+Context-Sensitive & Inline error messages (email field, form submission) & Every user, in-the-moment \\
+Quick Reference & Keyboard shortcut overlay (press \texttt{?}) & Expert/power users \\
+Tutorial & Docs page ``Getting Started'' guide & New users \\
+Full Explanation & Docs page full feature reference & Curious/advanced users \\
+Assistant & AI Chatbot (rule-based) & All users, conversational preference \\
+Task Wizard & Reservation Wizard, Claim Deal flow & Novice users, complex task \\
+\bottomrule
+\end{tabularx}
+\end{center}
+\end{featureBox}
+
+\subsection{SP5 — Wizards: Reservation \& Claim Deal}
+
+\begin{featureBox}{Epicure Implementation — Wizard Design}
+Both the Reservation Wizard and Claim Deal modal follow wizard design best practices:
+\begin{itemize}[leftmargin=*]
+  \item \textbf{Clear mental model}: Step indicator shows progress (``Step 2 of 3'').
+  \item \textbf{Back navigation}: Every step has a ``Back'' button — S5 Reversal.
+  \item \textbf{State preserved}: Changing step does not reset already-entered data.
+  \item \textbf{One decision per step}: Party size, then date/time, then confirmation — not all at once (Hick's Law).
+  \item \textbf{Closure}: The final step is a confirmation screen — S4.
+\end{itemize}
+\end{featureBox}
+
+\subsection{SP6 — Adaptive Help}
+
+\begin{featureBox}{Epicure Implementation}
+\begin{itemize}[leftmargin=*]
+  \item When a user is signed in, the Write Review prompt expands to a full editor. When not signed in, it collapses to a gentle prompt — adapts to user's authentication state (user model).
+  \item The keyboard shortcut system offers customization — advanced users can tailor the system to their own expertise level.
+  \item Font size persists across sessions (sessionStorage) — the system remembers the user's accessibility preference.
+\end{itemize}
+\end{featureBox}
+
+\imagePlaceholder{Docs Page + Chatbot Open — Help System Overview}
+
+% ============================================================
+\section{Visual Design Principles}
+% ============================================================
+
+\subsection{V1 — Unity}
+
+\begin{featureBox}{Epicure Implementation}
+\begin{itemize}[leftmargin=*]
+  \item A single design token system (\texttt{tailwind.config}) defines all colors, shadows, and spacing.
+  \item The same card component (\texttt{.card}) is reused across Search, Deals, Awards, Reviews, and Favourites — visual unity across all pages.
+  \item The serif font (Cormorant Garamond) appears consistently on headings, price levels, and brand elements throughout.
+\end{itemize}
+\end{featureBox}
+
+\subsection{V2 — Hierarchy}
+
+\begin{featureBox}{Epicure Implementation}
+3-level typographic hierarchy on every page:
+\begin{enumerate}[leftmargin=*, label=\textbf{Level \arabic{*}:}]
+  \item \texttt{text-5xl font-semibold} — Page hero headline (highest visual weight)
+  \item \texttt{text-lg font-semibold} — Restaurant/Deal name (card title)
+  \item \texttt{text-sm text-ink-muted} — Cuisine, distance, and supporting text (lowest)
+\end{enumerate}
+Position also signals hierarchy: deal discount badge is placed bottom-right on the image (most important per-deal metric is visually prominent).
+\end{featureBox}
+
+\subsection{V3 — Balance}
+
+\begin{featureBox}{Epicure Implementation}
+\begin{itemize}[leftmargin=*]
+  \item \textbf{Symmetric}: Landing hero, Auth modal, success screens — all centred and symmetrical.
+  \item \textbf{Asymmetric}: Restaurant detail page — main content (wider) balanced with sidebar (narrower) creates dynamic but stable composition.
+  \item 3-column grid with equal 6-unit gaps creates a naturally balanced card layout.
+\end{itemize}
+\end{featureBox}
+
+\subsection{V4 — Contrast}
+
+\begin{featureBox}{Epicure Implementation}
+\begin{itemize}[leftmargin=*]
+  \item High-contrast text on all backgrounds: dark ink (\texttt{text-ink-primary}) on cream (\texttt{bg-cream-base}) — readable for all vision types.
+  \item CTA buttons: gold on cream, white text on gold — two layers of contrast for maximum legibility.
+  \item Open status dot: emerald green against white card border — clear contrast signal.
+  \item ``Flash'' badge: red-tinted background against white card — high urgency contrast.
+\end{itemize}
+\end{featureBox}
+
+\subsection{V5 — Scale}
+
+\begin{featureBox}{Epicure Implementation}
+\begin{itemize}[leftmargin=*]
+  \item Globe on landing page is the largest element — signals its importance as the primary interaction.
+  \item Hero image (192--256px) is the largest card element — image dominates over text (correct for food discovery).
+  \item Claim code in success screen is 3xl monospace — scale communicates ``this is the critical takeaway''.
+\end{itemize}
+\end{featureBox}
+
+\subsection{V6 — Dominance}
+
+\begin{featureBox}{Epicure Implementation}
+\begin{itemize}[leftmargin=*]
+  \item \textbf{Landing Page}: The globe is the single dominant element — immediately draws the eye.
+  \item \textbf{Restaurant Page}: The hero carousel is the dominant visual — emotional food photography before any information.
+  \item \textbf{Deals Page}: The discount badge (\texttt{bg-brand-primary text-white}) at the bottom-right of every card image is the dominant typographic element on each card.
+  \item \textbf{Auth Modal}: Single method picker or single form — only one dominant action at a time.
+\end{itemize}
+\end{featureBox}
+
+\imagePlaceholder{Landing Page Globe — Dominance, Balance, Figure and Ground}
+
+% ============================================================
+\section{HCI Design Checklist Compliance}
+% ============================================================
+
+\begin{center}
+\begin{longtable}{>{\small}l >{\small}l >{\small\color{successgreen}}l}
+\caption{HCI Master Design Checklist — Epicure Compliance Status} \\
+\toprule
+\textbf{Checklist Item} & \textbf{Principle} & \textbf{Status} \\
+\midrule
+\endfirsthead
+\toprule
+\textbf{Checklist Item} & \textbf{Principle} & \textbf{Status} \\
+\midrule
+\endhead
+\midrule
+\multicolumn{3}{r}{\small\textit{Continued on next page}} \\
+\endfoot
+\bottomrule
+\endlastfoot
+
+% Phase 1
+\multicolumn{3}{l}{\color{hciprimary}\bfseries Phase 1: Users} \\
+Target users: novice/expert, multilingual & L8 Jakob's Law & \checkmark\ Addressed \\
+Primary task identified (Pareto 20\%) & L6 Pareto & \checkmark\ Search \& Browse \\
+Familiar mental models used & P6 Mental Model & \checkmark\ Yelp/TripAdvisor model \\
+Multiple interaction styles & I1--I5 & \checkmark\ Form, Menu, Direct Manip, NL \\[2pt]
+
+% Phase 2
+\multicolumn{3}{l}{\color{hciprimary}\bfseries Phase 2: Navigation} \\
+Navigation at top & L8 Jakob's Law & \checkmark\ Fixed Navbar \\
+Logo links to home & L8 Jakob's Law & \checkmark\ Epicure $\to$ / \\
+Navigation labels clear and familiar & N2 Real World & \checkmark\ \\
+$\leq$7 top-level nav items & L1 Miller's 7$\pm$2 & \checkmark\ 5 items \\
+Important items first and last & L2 Primacy/Recency & \checkmark\ Discover first, Help last \\
+Visual hierarchy per page & V2 Hierarchy & \checkmark\ 3-level type scale \\
+Critical content above fold & W4 Feature Exposure & \checkmark\ Hero + search \\
+F-pattern compliant layout & W3 Attention & \checkmark\ Left-aligned content \\
+Consistent navigation everywhere & S1, N4 & \checkmark\ Fixed Navbar \\[2pt]
+
+% Phase 3
+\multicolumn{3}{l}{\color{hciprimary}\bfseries Phase 3: Layout \& Visual} \\
+Clear dominant element per section & V6 Dominance & \checkmark\ Globe, Hero Image, CTA \\
+Design balanced & V3 Balance & \checkmark\ Grid layout, centred hero \\
+Sufficient white space & W7 White Space & \checkmark\ cream-base, p-5 padding \\
+Related elements grouped & G2, G3 Gestalt & \checkmark\ Cards, form groups \\
+Unrelated elements separated & G3 Proximity & \checkmark\ Gap spacing \\
+Consistent visual meaning & G6 Similarity, N4 & \checkmark\ Style system \\
+Limited colour emphasis (Von Restorff) & P2 Von Restorff & \checkmark\ Chef special, Flash badge \\
+Visual lines guide the eye & G8 Continuity & \checkmark\ Tab bar, breadcrumb \\
+$\leq$3 typefaces, $\leq$3 sizes & W8 Visible Language & \checkmark\ 2 fonts, 3 sizes \\[2pt]
+
+% Phase 4
+\multicolumn{3}{l}{\color{hciprimary}\bfseries Phase 4: Interaction} \\
+Every action has visible feedback & S3, N1, D2 & \checkmark\ Toasts, spinners, animations \\
+System status always visible & N1 Visibility & \checkmark\ Loading, result count, step \\
+CTAs large and near content & L3 Fitts' Law & \checkmark\ Full-width buttons \\
+Destructive actions small/confirmed & L3 Fitts' Law & \checkmark\ Sign Out in dropdown \\
+Undo available for reversible actions & S5, N3 & \checkmark\ Toggle, cancel, back \\
+Task flows $\leq$7 steps & L1 Miller's Law & \checkmark\ 3-step wizard \\
+Common tasks in fewest clicks & L7 Zipf & \checkmark\ Globe, 1-click heart \\
+Controls map logically to effects & D4 Mapping & \checkmark\ Carousel, tabs, A$\pm$ \\
+UI affords correct interaction & D6 Affordance & \checkmark\ Buttons, stars, heart \\[2pt]
+
+% Phase 5
+\multicolumn{3}{l}{\color{hciprimary}\bfseries Phase 5: Error Handling} \\
+Error-prone inputs constrained & S6, N5 & \checkmark\ Date min, guests dropdown \\
+Error messages plain language & N9 & \checkmark\ Field-level plain text \\
+Error messages suggest fix & N9 & \checkmark\ Specific character counts \\
+Destructive actions confirmed & S5, N5 & \checkmark\ Reservation confirm step \\[2pt]
+
+% Phase 6
+\multicolumn{3}{l}{\color{hciprimary}\bfseries Phase 6: Accessibility} \\
+All images have alt text & U4, Blindness & \checkmark\ All \texttt{<img>} tags \\
+All functions via keyboard & U2, Motor & \checkmark\ Tab focus, ARIA \\
+Skip navigation link & U4, Blindness & \checkmark\ sr-only skip link \\
+Color not sole differentiator & U4, Colour blind & \checkmark\ Dot + text status \\
+ARIA labels on icon buttons & U4, Blindness & \checkmark\ All icon buttons \\
+ARIA live region on results & U4 & \checkmark\ aria-live=polite \\
+Responsive layout & U2, U7 & \checkmark\ Tailwind mobile-first \\[2pt]
+
+% Phase 7
+\multicolumn{3}{l}{\color{hciprimary}\bfseries Phase 7: Writing} \\
+Short, keyword-front-loaded headlines & W5 Writing & \checkmark\ \\
+Button labels direct and clear & W5 Writing & \checkmark\ ``Claim Deal'', ``Book'' \\
+Scannable content structure & W5 Writing & \checkmark\ Headings, chips, badges \\
+No jargon or promotional fluff & W5, N2 & \checkmark\ \\[2pt]
+
+% Phase 8
+\multicolumn{3}{l}{\color{hciprimary}\bfseries Phase 8: Persuasion} \\
+Social proof present & P5 Cialdini & \checkmark\ Star ratings, review counts \\
+Authority established & P5 Cialdini & \checkmark\ Award badges, Michelin \\
+Scarcity where genuine & P5 Cialdini & \checkmark\ Tables left, Flash deals \\
+Low-commitment entry & P5 Cialdini & \checkmark\ No sign-in wall \\
+Trust signals visible & N4, P1 & \checkmark\ Verified diner badges \\[2pt]
+
+% Phase 9
+\multicolumn{3}{l}{\color{hciprimary}\bfseries Phase 9: Help \& Support} \\
+Context-sensitive help & SP4, N10 & \checkmark\ Inline errors, tooltips \\
+Searchable help center & N10 & \checkmark\ Docs page \\
+Wizard with back-navigation & SP5 & \checkmark\ Reservation, Claim Deal \\
+Non-blocking help & SP3 & \checkmark\ Chatbot popup \\
+Multiple help channels & SP4 & \checkmark\ Docs, chatbot, shortcuts \\
+
+\end{longtable}
+\end{center}
+
+\imagePlaceholder{Keyboard Shortcut Overlay — Expert Mode Navigation (S2, N7, L5, L7)}
+
+% ============================================================
+\section{Case Study Connections}
+% ============================================================
+
+\begin{center}
+\begin{tabularx}{\linewidth}{>{\bfseries}l l X}
+\toprule
+Famous Example & Principle & Epicure Parallel \\
+\midrule
+Google Search homepage & Dominance, Negative Space & Globe + Search bar on landing page \\
+Amazon product cards & Gestalt Common Region, Social Proof & Restaurant cards with all relevant data grouped \\
+Booking.com & Scarcity, Closure, Progress & ``Only N tables left''; Reservation Wizard with step indicator \\
+Airbnb & Visceral Reactions, Dual-Coding & Hero food photography; image + name on every card \\
+Gmail ``Undo Send'' & S5 Reversal & Favourite toggle; ``Cancel'' on review form \\
+GitHub repo deletion & N5 Error Prevention, Constraints & Claim Deal date constraint; Auth validation \\
+Dropbox revision history & Raskin Law 1 & localStorage persistence of favourites \\
+Mac Caps Lock indicator & Raskin Law 3 & Inline error messages below fields, not alert boxes \\
+Simple Bank ``Safe to Spend'' & Raskin Law 2, Tesler's Law & \texttt{cuisineForCity()} hides city-to-cuisine mapping \\
+Windows 8 failure & Mental Model violation & Epicure deliberately follows established conventions (Jakob's Law) \\
+iOS modals & G7 Figure and Ground & Backdrop blur on all Epicure modals \\
+Clippy (BAD) & SP3 Unobtrusiveness & Chatbot only opens on click — never intrudes \\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+% ============================================================
+\section{Conclusion}
+% ============================================================
+
+\begin{featureBox}{Summary of HCI Principles Applied in Epicure}
+Epicure demonstrates comprehensive, principled HCI design across all dimensions of the course:
+
+\begin{multicols}{2}
+\begin{itemize}[leftmargin=*, label=\textcolor{epicuregold}{\faCheckCircle}]
+  \item All 8 Shneiderman Golden Rules
+  \item All 10 Nielsen Heuristics
+  \item All 6 Norman Principles
+  \item All 8 Gestalt Principles
+  \item All 6 Visual Design Principles
+  \item All 7 Universal Design Principles
+  \item 10 Design Laws (L1--L10)
+  \item All 6 Cialdini Persuasion Principles
+  \item All 5 Interaction Styles (I1--I5)
+  \item 6 User Support approaches (SP1--SP6)
+  \item All 10 Web Usability Guidelines (W1--W10)
+  \item Color Psychology (P8)
+  \item Shape Psychology (P9)
+  \item Mental Models \& Skeuomorphism
+  \item Aesthetic Usability Effect
+  \item Von Restorff Effect
+  \item Dual-Coding Theory
+  \item Visceral Reactions
+\end{itemize}
+\end{multicols}
+
+Each principle is mapped to a \textit{specific, unique} feature of the application, avoiding superficial coverage in favour of concrete, verifiable implementation evidence.
+\end{featureBox}
+
+\vspace{1cm}
+
+\begin{tcolorbox}[
+  enhanced, colback=epicuredark, colframe=epicuregold,
+  arc=0pt, boxrule=1.5pt
+]
+\centering\Large\textbf{\textcolor{epicuregold}{EPICURE}}\\[4pt]
+\normalsize\textcolor{white}{\textit{``Good design is invisible. Great design is felt.''}}\\[4pt]
+\small\textcolor{gray!60}{HCI End-Semester Project — \today}
+\end{tcolorbox}
+
+\end{document}

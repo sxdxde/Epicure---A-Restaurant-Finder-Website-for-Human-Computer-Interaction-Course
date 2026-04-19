@@ -1,0 +1,1515 @@
+================================================================================
+HCI EXAM REFERENCE — IMPLEMENTATION-READY GUIDE
+================================================================================
+Use this file by domain: look up a section, apply the checklist, cross-reference
+principles. Every item below is exam-relevant content from the course slides.
+
+================================================================================
+SECTION 1: MASTER PRINCIPLE LIST (one-line summaries)
+================================================================================
+
+--- SHNEIDERMAN'S 8 GOLDEN RULES ---
+S1. Strive for Consistency       — Same UI patterns, language, actions everywhere
+S2. Enable Shortcuts             — Power users skip steps via hotkeys/macros
+S3. Offer Informative Feedback   — Every action gets a response proportional to its importance
+S4. Design Dialogs for Closure   — User knows when a task is fully complete
+S5. Permit Easy Reversal         — Undo available; mistakes are forgivable
+S6. Error Prevention & Handling  — Prevent first; detect & guide recovery second
+S7. Support Locus of Control     — User always feels in charge, not the system
+S8. Reduce Short-term Memory Load— Display info; don't make user remember it
+
+--- NIELSEN'S 10 HEURISTICS ---
+N1. Visibility of System Status  — Always show what's happening (feedback, progress)
+N2. Match System to Real World   — Use user language; follow real-world conventions
+N3. User Control and Freedom     — Clear exits; undo/redo always available
+N4. Consistency and Standards    — Same words/actions = same things always
+N5. Error Prevention             — Design that stops errors before they happen
+N6. Recognition over Recall      — Show options; don't make users remember commands
+N7. Flexibility and Efficiency   — Cater to novice AND expert (accelerators)
+N8. Aesthetic and Minimalist Design — Remove irrelevant info; every element competes for attention
+N9. Help Recover from Errors     — Plain-language error messages + solution steps
+N10. Help and Documentation      — Searchable, task-focused, concrete, concise
+
+--- NORMAN'S 6 DESIGN PRINCIPLES ---
+D1. Visibility    — Visible functions = discoverable functions
+D2. Feedback      — Immediate signal after every action
+D3. Constraints   — Restrict interaction to valid actions only
+D4. Mapping       — Controls physically/logically relate to their effects
+D5. Consistency   — Same input → same result, always
+D6. Affordance    — Object's form signals its function (door handle → push/pull)
+
+--- GESTALT PRINCIPLES ---
+G1. Closure (Reification)  — Brain fills gaps to perceive complete shapes
+G2. Common Region          — Elements inside a border are perceived as one group
+G3. Proximity (Emergence)  — Closer elements are seen as related
+G4. Common Fate            — Elements moving together are seen as a group
+G5. Symmetry               — Symmetrical compositions are perceived as stable/pleasing
+G6. Similarity             — Elements sharing visual traits are seen as related
+G7. Figure and Ground      — Brain separates foreground objects from background
+G8. Continuity             — Elements on a smooth path/line are seen as connected
+
+--- VISUAL DESIGN PRINCIPLES ---
+V1. Unity       — All elements on a page feel harmonious
+V2. Hierarchy   — Size/color/position signals what is most important
+V3. Balance     — Even distribution of visual weight (symmetric or asymmetric)
+V4. Contrast    — Differences in color/size make elements stand out
+V5. Scale       — Relative size communicates importance and depth
+V6. Dominance   — One primary element draws the eye first
+
+--- UNIVERSAL DESIGN 7 PRINCIPLES ---
+U1. Equitable Use              — Same design works for all user groups
+U2. Flexibility in Use         — Accommodates different preferences/abilities
+U3. Simple and Intuitive Use   — Easy regardless of experience or language
+U4. Perceptible Information    — Information communicated in multiple modalities
+U5. Tolerance for Error        — Safeguards prevent/minimize accidents
+U6. Low Physical Effort        — Minimal fatigue; neutral body position
+U7. Size and Space             — Reach and use regardless of body size or mobility
+
+--- DESIGN LAWS ---
+L1. Miller's Law (7±2)      — STM holds ~7 chunks; group info to stay within limit
+L2. Primacy & Recency       — Users recall first and last items; bury nothing important in the middle
+L3. Fitts' Law              — Click time ∝ distance ÷ target size; make targets large and close
+L4. Hick's Law              — Decision time ↑ with number of choices; simplify and categorize
+L5. Power Law of Practice   — Task time decreases logarithmically with practice
+L6. Pareto Principle (80/20)— 80% of use comes from 20% of features; surface those
+L7. Zipf's Principle        — Users want max outcome for min effort; make common tasks easy
+L8. Jakob's Law             — Users expect your site to work like every other site they use
+L9. Tesler's Law            — Complexity can't be eliminated, only shifted (user ↔ developer)
+L10. Raskin's 3 Laws        — Don't harm work; don't waste time; be humane
+
+--- PSYCHOLOGY / BEHAVIORAL ---
+P1. Aesthetic Usability Effect — Attractive designs are perceived as more usable
+P2. Von Restorff Effect        — Distinctive items are remembered better (isolation effect)
+P3. Visceral Reactions         — Instant emotional response to visual design
+P4. Dual-Coding Theory         — Words + images together = stronger memory encoding
+P5. Cialdini's 6 Persuasion    — Reciprocity, Authority, Liking, Social Proof, Scarcity, Commitment
+P6. Mental Model               — User's belief (not fact) about how system works
+P7. Skeuomorphism              — UI mimics real-world objects to leverage existing mental models
+
+--- INTERACTION STYLES ---
+I1. Command Language     — Text commands typed by user; recall-heavy
+I2. Form Fill-In         — Predefined fields; recognition-based; good for data entry
+I3. Menu Selection       — Choose from displayed options; recognition over recall
+I4. Direct Manipulation  — Drag, pinch, click on visible objects; immediate feedback
+I5. Natural Language     — Spoken or typed plain language; ambiguity is a risk
+
+--- WEB USABILITY (KRUG / NNG) ---
+W1. Don't Make Users Think       — Self-explanatory; obvious navigation
+W2. Don't Squander Patience      — Minimize steps before value is delivered
+W3. Manage Attention             — Use visual hierarchy; static > dynamic for focus
+W4. Feature Exposure             — Key features visible at a glance
+W5. Effective Writing            — Short, scannable, front-loaded keywords
+W6. Strive for Simplicity        — KISS; remove non-essential elements
+W7. Use White Space              — Breathing room reduces cognitive load
+W8. Visible Language             — Organize, Economize, Communicate (3 cardinal rules)
+W9. Conventions Are Friends      — Follow established patterns; don't innovate layout for its own sake
+W10. Test Early, Test Often      — TETO principle; 1 early user test > 50 late ones
+
+--- USER SUPPORT ---
+SP1. Availability      — Help always accessible, non-blocking
+SP2. Accuracy          — Help reflects actual system behavior
+SP3. Unobtrusiveness   — Help doesn't interrupt workflow
+SP4. Flexibility       — Different help modes for different expertise levels
+SP5. Wizards           — Step-by-step for complex/infrequent tasks; allow back-navigation
+SP6. Adaptive Help     — User model-driven; adapts style and depth to individual
+
+
+================================================================================
+SECTION 2: DETAILED PRINCIPLE BREAKDOWNS
+================================================================================
+
+────────────────────────────────────────────────────────────────────────────────
+SHNEIDERMAN'S 8 GOLDEN RULES — DETAILED
+────────────────────────────────────────────────────────────────────────────────
+
+S1. STRIVE FOR CONSISTENCY
+  What it means: Use identical sequences, layouts, terminology, and UI actions
+    across all parts of the system.
+  How to implement:
+    - Same button positions on every page (e.g., submit always bottom-right)
+    - Same error style (red, same font, same icon) everywhere
+    - Same terminology (don't call it "cart" on one page and "basket" on another)
+    - Menu items stay in the same order regardless of context
+  Example: Amazon uses the same top navigation across every product page.
+
+S2. ENABLE FREQUENT USERS TO USE SHORTCUTS
+  What it means: Advanced users should be able to bypass steps that slow them
+    down; novices still follow the full path.
+  How to implement:
+    - Keyboard shortcuts (Ctrl+S, Ctrl+Z)
+    - Macros or saved searches
+    - Quick-fill or autocomplete for repeat entries
+    - Power user "advanced" modes or keyboard-first navigation
+  Example: Photoshop keyboard shortcuts (B=brush, E=eraser); Gmail's keyboard nav mode.
+
+S3. OFFER INFORMATIVE FEEDBACK
+  What it means: Every action should have visible, proportional system response.
+    Minor actions = small feedback; major actions = substantial feedback.
+  How to implement:
+    - Button state changes (hover, pressed, loading spinner)
+    - Progress bars for long operations
+    - "Item added to cart" confirmation toast
+    - Upload completion percentage
+    - Form inline validation (green checkmark when email is valid)
+  Example: Google Search shows results almost instantly with a query count.
+
+S4. DESIGN DIALOGS TO YIELD CLOSURE
+  What it means: Multi-step tasks should have a clear, recognizable end state.
+    Users should never wonder "did it work?"
+  How to implement:
+    - "Order Confirmed" page with order number after checkout
+    - "Password successfully changed" message
+    - Clear final step labels ("Step 3 of 3: Confirm")
+    - ATM DIP-and-remove card flow as canonical example
+  Example: Stripe checkout ends with a clear "Payment successful" screen.
+
+S5. PERMIT EASY REVERSAL OF ACTIONS
+  What it means: Users should be able to undo any action that can be reversed,
+    reducing anxiety and encouraging exploration.
+  How to implement:
+    - Ctrl+Z undo in any text field or editor
+    - "Undo send" in Gmail (brief window)
+    - Soft-delete with "Restore" option (move to trash, not permanent delete)
+    - "Are you sure?" only for irreversible actions
+  Example: Gmail's "Undo Send", Google Docs unlimited undo history.
+
+S6. OFFER ERROR PREVENTION AND HANDLING
+  What it means: First prevent errors by design. When unavoidable, provide clear
+    recovery steps in plain language.
+  How to implement:
+    - Disable submit button until required fields are filled
+    - Inline validation before form submission
+    - Type-to-confirm for destructive actions (GitHub repo deletion)
+    - Error messages: "Email is required" not "Error code 400"
+    - Constrain inputs (date picker vs free-text date field)
+  Example: Bank transfer asks you to confirm account number twice.
+
+S7. SUPPORT INTERNAL LOCUS OF CONTROL
+  What it means: User always feels they are controlling the system, not being
+    controlled by it.
+  How to implement:
+    - No auto-popups or redirects without user action
+    - User can cancel any in-progress operation
+    - No surprise navigation changes
+    - User controls preferences, can undo system-initiated changes
+    - Don't auto-submit forms
+  Example: Dropbox never modifies files without explicit user action.
+
+S8. REDUCE SHORT-TERM MEMORY LOAD
+  What it means: Don't make users remember information across screens. Display
+    what they need when they need it. (Related: Miller's 7±2 Law)
+  How to implement:
+    - Show items in cart on checkout page (don't make user go back to check)
+    - Breadcrumb navigation (shows where you are)
+    - Keep related info on same screen
+    - Limit menu items to ~7
+    - Recognition over recall (show file thumbnails, not just filenames)
+  Example: Booking.com shows selected dates on every payment step.
+
+
+────────────────────────────────────────────────────────────────────────────────
+NIELSEN'S 10 HEURISTICS — DETAILED
+────────────────────────────────────────────────────────────────────────────────
+
+N1. VISIBILITY OF SYSTEM STATUS
+  What it means: System always communicates its current state to the user via
+    timely, appropriate feedback.
+  How to implement:
+    - Progress bars / loading indicators for any operation >1 second
+    - "Saving..." / "Saved" status for documents
+    - Active state highlighting on nav items
+    - Step indicator in multi-step wizards ("Step 2 of 4")
+  Example: Spotify shows buffering indicator and "Playing on [device]" status.
+
+N2. MATCH BETWEEN SYSTEM AND REAL WORLD
+  What it means: Use terminology, concepts, and metaphors from the user's world,
+    not technical system terms.
+  How to implement:
+    - "Delete" not "nullify record"; "Save" not "serialize to disk"
+    - Folder/file metaphors for document management
+    - Shopping cart icon for e-commerce
+    - Error messages in human language
+    - Logical information order matching mental flow
+  Example: iOS calendar uses month-view pages just like a physical calendar.
+
+N3. USER CONTROL AND FREEDOM
+  What it means: Users often make mistakes; always provide a way out.
+  How to implement:
+    - Clearly labeled "Cancel" on all dialogs
+    - Undo/Redo in every editing context
+    - Browser Back button must work correctly
+    - "Exit wizard" option on every step
+    - Don't trap users in flows without escape
+  Example: Google Docs: Ctrl+Z undoes unlimited steps; File > Version History.
+
+N4. CONSISTENCY AND STANDARDS
+  What it means: Users shouldn't have to wonder if different words, situations,
+    or actions mean the same thing. Follow platform conventions.
+  How to implement:
+    - Red = danger/delete, Green = success/confirm consistently
+    - Same icon = same function across the entire app
+    - Follow OS conventions (hamburger menu on mobile, top nav on desktop)
+    - Button labels consistent ("Log In" not "Sign In" on one page, "Login" on another)
+  Example: Material Design's button hierarchy (Primary/Secondary/Text) used consistently.
+
+N5. ERROR PREVENTION
+  What it means: Design proactively to eliminate error-prone situations entirely.
+  How to implement:
+    - Date pickers instead of free-text date fields
+    - Dropdown for country (not a text field)
+    - Disable unavailable options visually (greyed out)
+    - Confirmation dialog before irreversible actions
+    - Auto-format inputs (phone number: +91 XXXXX-XXXXX)
+  Example: GitHub forces you to type the repo name before deleting it.
+
+N6. RECOGNITION RATHER THAN RECALL
+  What it means: Make options, objects, and actions visible; don't force users
+    to remember information from one part of the UI to another.
+  How to implement:
+    - Icons with labels (not just icons)
+    - Recently visited / recent searches
+    - Autocomplete in search fields
+    - Thumbnails for files/images
+    - Show selected values in dropdowns and filters
+  Example: Google Photos shows thumbnails; you don't need to remember filenames.
+
+N7. FLEXIBILITY AND EFFICIENCY OF USE
+  What it means: Support both novice (discovery) and expert (speed) users.
+    Accelerators invisible to novices should speed up experts.
+  How to implement:
+    - Keyboard shortcuts alongside menu items
+    - Customizable toolbars / dashboards
+    - "Frequent searches" shortcuts
+    - Template/bulk-action features for power users
+    - Two modes: "Simple" and "Advanced"
+  Example: Excel: novices use menus; experts use 200+ keyboard shortcuts.
+
+N8. AESTHETIC AND MINIMALIST DESIGN
+  What it means: Every UI element competes for attention. Irrelevant information
+    reduces relative visibility of important information.
+  How to implement:
+    - Remove decorative elements with no functional purpose
+    - One primary CTA per screen
+    - Limit to 3 typefaces and 3 font sizes
+    - 50-80 characters per line of text
+    - Generous white space
+  Example: Google Search homepage — dominantly white with one search box.
+
+N9. HELP USERS RECOGNIZE, DIAGNOSE, AND RECOVER FROM ERRORS
+  What it means: Error messages must tell users what went wrong and how to fix it,
+    in plain language without error codes.
+  How to implement:
+    - "Your password must be at least 8 characters" (not "Error 422")
+    - Highlight the specific field with the problem
+    - Offer corrective suggestions ("Did you mean example@gmail.com?")
+    - Link to help documentation from error messages
+  Example: Gmail: "Couldn't send message. Check your connection and try again."
+
+N10. HELP AND DOCUMENTATION
+  What it means: Even self-explanatory systems need searchable, task-focused help.
+  How to implement:
+    - Context-sensitive tooltips / "?" icons on complex fields
+    - Searchable help center
+    - "Getting Started" guide for new users
+    - Help content organized by task (not by system architecture)
+    - Concrete steps, not abstract descriptions
+  Example: Notion's in-app help and slash-command discovery system.
+
+
+────────────────────────────────────────────────────────────────────────────────
+NORMAN'S DESIGN PRINCIPLES — DETAILED
+────────────────────────────────────────────────────────────────────────────────
+
+D1. VISIBILITY
+  What it means: Functions must be visible to be discoverable. Hidden = unused.
+  Implement: Show primary functions without hover/scroll; use visible navigation
+    vs. hidden hamburger menus for critical paths.
+  Example: Car dashboard always shows speed and fuel; no hunting required.
+
+D2. FEEDBACK
+  What it means: Every action must produce an immediate, perceivable response.
+  Types: Tactile (button press vibration), Visual (color change), Auditory (click sound).
+  Implement: Button state changes on click; confirmation messages; progress indicators.
+  Example: ATM beep on keypress; spinner on form submit.
+
+D3. CONSTRAINTS
+  What it means: Limit what the user can do to only what is valid at any moment.
+  Types: Physical (USB only fits one way), Logical (can't submit blank form), Cultural (red=stop).
+  Implement: Disable unavailable actions; grey out inapplicable menu items; use
+    date pickers with valid date ranges only.
+  Example: Airplane mode disables WiFi/Bluetooth toggles appropriately.
+
+D4. MAPPING
+  What it means: Relationship between controls and their effects must be logical
+    and spatial (controls should physically resemble what they affect).
+  Implement: Volume slider that moves horizontally matches a volume bar.
+    Cursor arrow keys move cursor in corresponding direction.
+    Scroll direction matches content direction.
+  Example: Good: Steering wheel turns in direction car turns. Bad: VCR remote with 40 buttons.
+
+D5. CONSISTENCY
+  What it means: Similar interface elements do similar things. Rules have no exceptions.
+  Implement: Always click left mouse button to select; all text highlights the same way.
+    Navigation always in the same place.
+  Example: All Apple apps use Cmd+Q to quit.
+
+D6. AFFORDANCE
+  What it means: Object's appearance communicates how it should be used.
+    "To afford" = to give a clue.
+  Implement: Buttons look raised/pressable. Links are underlined/blue.
+    Sliders have a draggable handle. Dropdown has a chevron.
+  Example (BAD): Flat design with no visual affordance — "Where can I click?"
+  Example (GOOD): iOS buttons have rounded corners and visible shadows.
+
+
+────────────────────────────────────────────────────────────────────────────────
+GESTALT PRINCIPLES — DETAILED
+────────────────────────────────────────────────────────────────────────────────
+
+G1. CLOSURE (REIFICATION)
+  What: Brain fills in missing information to complete a familiar shape.
+  Implement: Use incomplete shapes/logos that the brain completes (IBM logo stripes).
+    Use outline icons instead of filled ones — brain still reads them.
+    Loading skeleton screens leverage closure.
+  Example: IBM horizontal-stripe logo; WSB logo; negative space logos.
+
+G2. COMMON REGION
+  What: Elements enclosed in the same bordered area are seen as a group.
+  Implement: Use cards (bordered containers) to group related content.
+    Use background color differences to separate sections.
+    Subtle shadows create perceived "objects."
+  Example: Product cards on Amazon; form field groups with a border.
+
+G3. PROXIMITY (EMERGENCE)
+  What: Elements close together are perceived as related; distant = unrelated.
+  Implement: Group related form fields (billing info together, shipping info together).
+    Keep labels visually close to their inputs.
+    Increase spacing between sections to signal separation.
+  Example: Contact form with Name/Email/Phone close together as a "group."
+
+G4. COMMON FATE
+  What: Elements moving in the same direction are seen as a single group.
+  Implement: Animate related items together (e.g., menu items slide in together).
+    Carousel items that move together imply they're part of the same set.
+  Example: Weather app cards swiping together; carousel sliders.
+
+G5. SYMMETRY
+  What: Symmetrical compositions are perceived as stable, complete, and pleasing.
+  Implement: Center-aligned layouts for hero sections; symmetric grid layouts.
+    Symmetric navigation menus.
+  Example: McDonald's golden arches; Starbucks logo; Google homepage.
+
+G6. SIMILARITY
+  What: Elements sharing color, shape, size, or texture are seen as related.
+  Implement: All clickable elements share a consistent style (blue underlined text = link).
+    All warning messages are yellow/orange.
+    Navigation items styled identically.
+  Example: All "Add to Cart" buttons on an e-commerce site are the same color/style.
+
+G7. FIGURE AND GROUND
+  What: Brain separates foreground (figure) from background (ground); switches
+    between them.
+  Implement: Modal overlays use semi-transparent dark ground behind the modal.
+    Blur background content to focus on foreground dialog.
+    Use shadows/elevation (Material Design Z-axis).
+  Example: iOS modal sheets blur background; dialog boxes dim behind them.
+
+G8. CONTINUITY
+  What: Elements aligned on a smooth path or line are seen as belonging together.
+  Implement: Align navigation items on a single horizontal bar.
+    Use visual lines to guide eye through content flow.
+    Step indicators on a horizontal progress line.
+  Example: Horizontal navigation menu; breadcrumb trail; wizard step bar.
+
+
+────────────────────────────────────────────────────────────────────────────────
+DESIGN LAWS — DETAILED
+────────────────────────────────────────────────────────────────────────────────
+
+L1. MILLER'S LAW (7±2)
+  What: Short-term memory holds 7 ± 2 "chunks" of information.
+  Implement: Limit menu items to 5-9.
+    Chunk phone numbers: 919-445-214-567 → [country][area][provider][number].
+    Break long processes into 7-or-fewer steps.
+    Group navigation into categories rather than listing 20 items.
+  Example: MS Word's main menu has ~7 top-level items. Phone numbers chunked.
+
+L2. PRIMACY & RECENCY EFFECT
+  What: Users best remember the first and last items in a list. Middle items
+    are forgotten.
+  Implement: Put most important navigation items first and last.
+    In menus: File, Edit (primacy)... Help (recency) — critical stuff NOT buried in middle.
+    CTAs at top (primacy) and bottom (recency) of a page.
+    First time and last time impressions matter most (onboarding, offboarding).
+  Example: MS Word: File, Edit at start; Help at end. Middle menu items used less.
+
+L3. FITTS' LAW
+  What: Time to acquire a target = f(Distance / Target Size).
+    Farther + Smaller = Longer time to click.
+  Formula: MT = a + b * log2(2A/W) where A=distance, W=width of target.
+  Implement: Make primary CTAs large (especially on mobile for finger taps).
+    Place frequently used controls near mouse home position.
+    Make destructive buttons SMALL and FAR to reduce accidental clicks.
+    Apple MacBook menu bar grows on hover to increase target size.
+    FABs (Floating Action Buttons) on mobile = large, close to thumb zone.
+  Example: Big "Buy Now" button vs. tiny "Remove" link; corner menus on Mac.
+
+L4. HICK'S LAW
+  What: Decision time increases logarithmically with number of choices.
+    More choices = longer to decide (paradox of choice).
+  Implement: Group choices into categories (don't show all 200 products at once).
+    Progressive disclosure: show broad categories first, sub-categories on selection.
+    Limit navigation items.
+    Wizard flows that present one question at a time.
+    Remove rarely-used options from primary interface (put in "advanced" or settings).
+  Example: Google: one search box. Not: 20 search type options upfront.
+
+L5. POWER LAW OF PRACTICE
+  What: Task completion time decreases as a power function of practice trials.
+    Learning is fast at first (50% faster), then slows as mastery approaches.
+    Changing a well-learned interface requires users to "unlearn" — costly.
+  Implement: Design for learnability early (new users); allow expert shortcuts.
+    Do NOT redesign familiar interfaces without strong reason (users have to re-learn).
+    When introducing new UI, maintain old version briefly to ease transition.
+  Example: Switching from QWERTY to DVORAK is painful despite DVORAK being "better."
+  Key insight: Saturation point — after N repetitions, no more improvement. Interface is "learned."
+
+L6. PARETO PRINCIPLE (80/20)
+  What: 80% of usage comes from 20% of features.
+  Implement: Identify top tasks (20%) and make them front-and-center.
+    Don't hide primary features in menus.
+    Fix the top 20% of usability problems to get 80% improvement.
+    Design the "happy path" to be friction-free.
+  Example: Most users use ~5 of Word's 200+ features. Make those 5 instantly accessible.
+
+L7. ZIPF'S PRINCIPLE OF LEAST EFFORT
+  What: Users want maximum outcome for minimum effort. The most-used behaviors
+    become fastest over time.
+  Implement: Common tasks require fewest clicks.
+    Use smart defaults (pre-fill known information).
+    Auto-detect credit card type from number (don't ask separately).
+    Predictive text and autocomplete.
+    Don't use innovative navigation labels users must decode.
+  Example: Amazon 1-Click ordering; Google autofill; smart form field inference.
+
+L8. JAKOB'S LAW OF USABILITY
+  What: Users spend most time on OTHER sites. They expect YOUR site to work like
+    those sites. Violating established patterns confuses and frustrates them.
+  Implement: Follow established web conventions:
+    - Logo top-left links to home
+    - Navigation at top or left
+    - Cart icon top-right on e-commerce
+    - Search bar at top
+    - Footer: contact, privacy policy, social links
+  DON'T innovate layout just for novelty; it kills usability.
+  Example: Netflix shifted from shopping cart to queue model — but kept familiar UX patterns.
+
+L9. TESLER'S LAW (CONSERVATION OF COMPLEXITY)
+  What: Every application has an irreducible amount of complexity.
+    If you remove it from the user interface, it moves to the development team.
+    You cannot make a system "simpler" — you only move complexity.
+  Implement: Focus on moving complexity to the developer side, not the user.
+    Smart defaults reduce user decisions without hiding functionality.
+    Auto-detect credit card type (moves work from user to system).
+  Nielsen's corollary: Less is more — fewer features = more user empowerment.
+  Example: Google infers intent from partial queries (complexity absorbed by algorithm).
+
+L10. RASKIN'S 3 LAWS (adapted from Asimov)
+  Law 1: A computer shall NOT harm your work or through inaction allow work to come to harm.
+    Implement: Autosave; robust undo; soft-delete; version history; confirmation before deletion.
+    Example: Apple Time Machine; Dropbox revision history; Google Docs autosave.
+  Law 2: A computer shall NOT waste your time or make you do more than strictly necessary.
+    Implement: Don't ask what system can infer (credit card type from number).
+      Autofill; smart defaults; batch operations.
+    Example: Simple Bank's "Safe to Spend" auto-calculates available balance.
+  Law 3: An interface shall be humane — responsive to human needs and human frailties.
+    Implement: Respect cognitive limits; single locus of attention.
+      Caps Lock visual indicator IN the text field (not just on keyboard).
+      Error states that are visible where user's attention is.
+    Example: Mac shows caps lock indicator within the text input, not on the keyboard.
+
+
+────────────────────────────────────────────────────────────────────────────────
+PSYCHOLOGY & BEHAVIORAL PRINCIPLES — DETAILED
+────────────────────────────────────────────────────────────────────────────────
+
+P1. AESTHETIC USABILITY EFFECT
+  What: Attractive designs are perceived as more usable, even if they aren't.
+    Positive aesthetic feelings mask minor usability issues.
+  Implement: Invest in visual quality — fonts, spacing, color consistency, imagery.
+    80% of consumers tie color to brand recognition.
+    Beautiful UI = users forgive more friction.
+  Example: Apple products: beautiful design ↑ perceived ease of use.
+
+P2. VON RESTORFF EFFECT (ISOLATION EFFECT)
+  What: Distinctive items are remembered better. One different element stands out.
+  Implement: Highlight ONE primary CTA using contrasting color (green button on grey background).
+    Use visual distinction for important info (bold, different color, larger size).
+    DON'T make everything stand out — defeats the purpose.
+    "Less is more" — one accent = attention; five accents = chaos.
+  Example: Medium.com: green "Get Started" CTA button against white background.
+
+P3. VISCERAL REACTIONS
+  What: Users form instant emotional judgments about design (split-second decision).
+    An unappealing layout = immediate exit. Positive visceral reaction = loyalty.
+  Implement: Invest in hero images/illustrations; use appealing typography.
+    Create familiarity within a unique aesthetic (Airbnb: destination imagery).
+    First impression is formed before the user reads anything.
+  Key: User decision is a split second one. First impressions are lasting.
+
+P4. DUAL-CODING THEORY
+  What: Memory has two systems — verbal and non-verbal. Using BOTH (text + image)
+    together improves recall and learning.
+  Implement: Pair every key concept with a visual (infographics, icons).
+    Onboarding: show AND tell.
+    Error messages: icon + text.
+    Instructional content: screenshot + caption.
+  Example: Children's books (image + word); infographics; annotated screenshots.
+
+P5. CIALDINI'S 6 PRINCIPLES OF PERSUASION
+  1. RECIPROCITY: Give something first (free trial, ebook, newsletter).
+     Implement: Free tier; downloadable guide in exchange for email.
+  2. AUTHORITY: People trust experts and credentials.
+     Implement: Show certifications, "As seen in Forbes", client logos, academic titles.
+  3. LIKING: People say yes to those they like or relate to.
+     Implement: Celebrity endorsement; relatable brand voice; social media presence.
+  4. SOCIAL PROOF: People look to others for behavioral cues.
+     Implement: Star ratings; review counts; "10,000 customers trust us"; user testimonials.
+  5. SCARCITY: Limited availability increases perceived value.
+     Implement: "Only 3 left"; countdown timers; "offer expires tonight"; FOMO triggers.
+     Examples: Booking.com ("2 rooms left"), Groupon countdown timers.
+  6. COMMITMENT/CONSISTENCY: People act in line with prior commitments.
+     Implement: Get small "yes" first (email signup), then larger ask.
+
+P6. MENTAL MODELS
+  What: Users' belief (not fact) about how a system works. Based on experience
+    with other systems. Mismatched models = confusion and errors.
+  Key types:
+    - Mental Model Inertia: Resistance to change (QWERTY, Windows Start button)
+    - Jakob's Law: Mental models shaped by other websites user has visited
+    - Skeuomorphism: Leverage real-world mental models in UI (trash can, folders)
+  Implement: Study users' existing mental models before designing.
+    If you must violate a mental model, do it with minimal disruption.
+    Provide transition aids (tooltips, walkthroughs) when changing existing patterns.
+  Example: Windows 8 failed because it violated the Start Menu mental model
+    users had built over 15+ years.
+
+P7. SKEUOMORPHISM
+  What: Interface elements mimic their real-world counterparts in appearance/behavior.
+    Leverages user's existing knowledge to reduce cognitive load.
+  Implement: Use realistic icons (calendar = calendar icon; trash = bin icon).
+    Save icon = floppy disk (still understood, even if floppy disks are gone).
+    Shopping metaphors in e-commerce.
+  Example: iOS early design (felt notepad texture, wooden bookshelf in iBooks).
+  Note: Can be over-applied; modern flat design removed excessive skeuomorphism.
+
+P8. COLOR PSYCHOLOGY
+  Blue:     trust, calm, security, loyalty → Banks, social networks (Facebook)
+  Red:      energy, urgency, passion, bold → Sales/CTA, food (Coca-Cola), danger
+  Orange:   enthusiasm, friendly, playful → Children's brands, calls-to-action (Nickelodeon)
+  Yellow:   optimism, attention, logical, visible → Warnings, highlights (most visible color)
+  Green:    growth, health, success, nature → Eco brands, "go/accept" actions (Whole Foods)
+  Purple:   creativity, luxury, royalty, spirituality → Beauty, high-end brands
+  Pink:     feminine, gentle, youthful, nurturing → Beauty/wellness brands
+  Black:    sophistication, luxury, authority → High-end fashion, BBC
+  White:    simplicity, purity, clean → Apple, minimalist brands
+  Brown:    reliability, earthiness, trust → UPS, outdoor brands
+  Multi:    diversity, variety, playful → Google, brand with wide product range
+
+P9. PSYCHOLOGY OF SHAPES
+  Circles/Ovals:       community, unity, infinity, relationships, softness
+  Squares/Rectangles:  stability, efficiency, reliability, trust
+  Triangles:           power, direction, science, religion, law
+  Horizontal lines:    community, calm, equality, tranquility
+  Vertical lines:      strength, aggression, ambition (Cisco, SoundCloud)
+  Use for logos, buttons, cards, and visual identity.
+
+
+────────────────────────────────────────────────────────────────────────────────
+INTERACTION STYLES — DETAILED
+────────────────────────────────────────────────────────────────────────────────
+
+I1. COMMAND LANGUAGE (CLI)
+  What: User types text commands with parameters.
+  Pros: Flexible; fast for experts; supports macros/scripts; low memory/bandwidth.
+  Cons: High recall burden; poor learnability; high error rate; error messages hard to give.
+  When to use: Developer tools, server administration, power users.
+  Design tip: Provide autocomplete and helpful error messages even in CLI.
+
+I2. FORM FILL-IN
+  What: Predefined fields user fills in. Recognition-based. Original screen = all forms.
+  Pros: Simplifies data entry; recognition not recall; validation possible; fast for data entry.
+  Cons: Rigid; screen space heavy; limited options; bad for complex applications.
+  When to use: Data entry (payroll, airline booking, registration).
+  Design tip: Group related fields; tab order must be logical; show field labels always.
+
+I3. MENU SELECTION
+  What: User selects from displayed options. Ideal for novice/intermittent users.
+  Pros: Low cognitive load; structures decision making; recognition-based; easy error handling.
+  Cons: Slow for frequent/expert users; can proliferate; requires display space.
+  Design tip: Follow 7±2 rule for menu length; group logically; use keyboard shortcuts.
+  Anti-pattern: "Settings, Parameters, Tools, Customization" — all look the same, no hierarchy.
+
+I4. DIRECT MANIPULATION
+  What: Visible objects acted on via physical, reversible, incremental actions (WYSIWYG).
+  Key characteristics:
+    - Objects of interest are visible
+    - Rapid, reversible, incremental actions
+    - Immediate feedback
+    - No complex syntax
+  Pros: Easy to learn; exploration encouraged; high satisfaction; recognition memory.
+  Cons: Hard to program; not suitable for small screens; metaphors can mislead.
+  When to use: File managers, image editors, mobile touch interfaces.
+  Examples: Drag file to folder (Mac); pinch-to-zoom on iPhone; drag to resize.
+
+I5. NATURAL LANGUAGE
+  What: User communicates in spoken or typed plain language.
+  Pros: No syntax learning; hands-free option (voice).
+  Cons: Requires clarification dialogs; ambiguity; unpredictable; harmed by noise.
+  Examples: Alexa, Siri, Google Assistant, ChatGPT interfaces.
+
+Comparison Table:
+  Style              | User Type  | Memory  | Error Handling | Learnability
+  Command Language   | Expert     | Recall  | Hard           | Poor
+  Form Fill-In       | Novice     | Recog.  | Easy (validate)| Easy
+  Menu Selection     | All        | Recog.  | Easy           | Easy
+  Direct Manip.      | All        | Recog.  | Moderate       | Easy (if well-designed)
+  Natural Language   | All        | None    | Hard (ambiguity)| None (no syntax)
+
+
+────────────────────────────────────────────────────────────────────────────────
+UNIVERSAL DESIGN — DETAILED
+────────────────────────────────────────────────────────────────────────────────
+
+U1. EQUITABLE USE
+  What: Design is useful for all user groups; no segregation.
+  Implement: Same means of use for all (identical if possible, equivalent otherwise).
+    Equal privacy, security, safety features for all users.
+  Web: All features accessible by keyboard AND mouse AND screen reader.
+
+U2. FLEXIBILITY IN USE
+  What: Accommodates a wide range of individual preferences and abilities.
+  Implement: Right and left-hand access; adjustable pace; multiple input methods.
+  Web: Support keyboard navigation; allow zoom; responsive design for all devices.
+
+U3. SIMPLE AND INTUITIVE USE
+  What: Easy to understand regardless of experience, language, concentration level.
+  Implement: Eliminate unnecessary complexity; consistent with user intuition.
+    Accommodate wide literacy range; arrange info by importance; effective prompts.
+  Web: Plain language; clear labels; logical task flow.
+
+U4. PERCEPTIBLE INFORMATION
+  What: Communicates necessary info in all sensory modalities.
+  Implement: Use redundant presentation (visual + text + tactile).
+    Adequate contrast; "legibility" in all modes; compatibility with assistive tech.
+
+  Web Accessibility Specifics:
+    BLINDNESS:
+      - Alt text for ALL images (in <alt> attribute)
+      - Skip navigation links (allow users to jump past nav)
+      - Meaningful link text (NOT "click here" or "read more")
+      - No mouse-dependent scripts (use onFocus not onMouseover)
+      - Frame titles (or avoid frames entirely)
+      - Don't rely on color alone to convey meaning
+      - Audio descriptions for videos where visual events are key
+      - Screen readers read in code order — ensure CSS/table layouts read logically
+
+    COLOR BLINDNESS (1 in 12 men, 1 in 200 women):
+      - Sufficient contrast between text and background
+      - NEVER use color as the ONLY differentiator
+      - Supplement color with text, icons, or patterns
+      - Use relative units (%, em) for responsive layout
+
+    LOW VISION:
+      - Use relative units for sizes (%, em) — not absolute px
+      - Avoid text within graphics (can't scale properly)
+      - Anti-aliasing for crisp text
+
+    DEAFNESS:
+      - Transcripts for all audio clips
+      - Synchronized captions/subtitles for video
+
+    MOTOR DISABILITIES:
+      - ALL functions accessible from keyboard (Tab through links)
+      - Logical tab order through page elements
+      - Skip-link over long nav menus
+      - Voice-activated software support (keyboard equivalents)
+
+    COGNITIVE DISABILITIES:
+      - Simplify layouts; consistent navigation across pages
+      - Group textual information under logical headings
+      - Organize information in manageable "chunks"
+      - Supplement text with illustrations/media
+
+U5. TOLERANCE FOR ERROR
+  What: Design minimizes hazards and adverse consequences of accidents.
+  Implement: Most-used elements most accessible; hazardous elements isolated.
+    Provide warnings; fail-safe features; discourage unconscious action in critical tasks.
+  Web: Confirmation for irreversible actions; undo for form changes.
+
+U6. LOW PHYSICAL EFFORT
+  What: Usable comfortably with minimum fatigue.
+  Implement: Neutral body position; reasonable operating forces; minimize repetitive actions.
+  Web: Large click targets (Fitts' Law); keyboard shortcuts; avoid drag-heavy interactions.
+
+U7. SIZE AND SPACE FOR APPROACH AND USE
+  What: Appropriate space/reach regardless of body size, posture, or mobility.
+  Implement: Clear line of sight to important elements (seated or standing).
+    Comfortable reach for all components; accommodate variation in hand grip.
+    Space for assistive devices.
+  Web: Touch targets minimum 44x44px (Apple HIG); mobile-first responsive design.
+
+
+────────────────────────────────────────────────────────────────────────────────
+USER SUPPORT — DETAILED
+────────────────────────────────────────────────────────────────────────────────
+
+Types of User Support:
+  1. QUICK REFERENCE: Reminder of details for familiar commands. (e.g., UNIX man page)
+  2. TASK-SPECIFIC HELP: Help for a problem currently being faced.
+  3. FULL EXPLANATION: Comprehensive understanding for curious/advanced users.
+  4. TUTORIAL: Step-by-step instruction for new users (by working through examples).
+
+Help vs. Documentation:
+  Help: Problem-oriented, specific, immediate.
+  Documentation: System-oriented, general, comprehensive.
+  Same design principles apply to both.
+
+Requirements of Good User Support (AACRFU):
+  Availability     — Always accessible, concurrent with main app (don't make user exit to get help)
+  Accuracy         — Matches actual system behavior
+  Completeness     — Covers all system behavior
+  Robustness       — Correct error handling, predictable behavior
+  Flexibility      — Adapts to user experience level and task
+  Unobtrusiveness  — Doesn't interrupt user's current work
+
+Approaches to User Support:
+  1. COMMAND ASSISTANCE — User requests help on specific command (man, help). Good for experts.
+     Assumes user knows what to look for.
+  2. COMMAND PROMPTS — Error-triggered syntax help. Good for simple syntactic errors.
+  3. CONTEXT-SENSITIVE HELP — Help based on current context (tooltips, F1 key).
+     Help request interpreted according to context where it occurs.
+  4. ONLINE TUTORIALS — Guided walkthroughs in test environment. Useful but often inflexible.
+  5. ONLINE DOCUMENTATION — Hyperlinked, searchable reference; continually available.
+  6. WIZARDS — Step-by-step guided completion of complex/infrequent tasks.
+     Rules: Allow back-navigation; communicate clear mental model; save state on exit;
+     each step self-sufficient; enforce clear sequential order.
+  7. ASSISTANTS — Monitor behavior and offer suggestions. Must be unobtrusive and user-controlled.
+     BAD: Clippy (intrusive, inappropriate suggestions).
+     GOOD: MS Office smart tags appearing near object of interest.
+
+End User Support Types (modern):
+  - Task-specific: Tutorials, guides, interactive walkthroughs for specific tasks
+  - Product tutorials: End-to-end guides, in-app tutorials, videos
+  - Technical support: Developer docs, code-level help
+  - Self-service: Help desks, resource centers, live chat, FAQs
+  - Personalized: Contextual interactive help or one-on-one
+
+Support Levels:
+  Level 1: One-time issues resolved quickly
+  Level 2: Recurring technical issues preventing usage
+  Level 3: Urgent, complex issues requiring immediate mitigation
+
+Adaptive Help Systems:
+  What: Tailored help using knowledge of context, user, task, domain.
+  User Modeling Approaches:
+    - Quantification: User moves between expertise levels based on what they know.
+    - Stereotypes: User classified into a category (novice/expert/intermediate).
+    - Overlay: Actual use compared to idealized expert model; tracks difference.
+  Problems: Knowledge acquisition; resources; interpreting user behavior;
+    who controls the interaction; what to adapt; scope of adaptation.
+  Knowledge Representation Techniques:
+    - Rule-based (logic, production rules): large domains
+    - Frame-based (semantic network): small domains
+    - Network-based: relationships between facts
+    - Example-based: trained classifier; requires little knowledge acquisition
+
+Presentation of Help:
+  - How requested: command, button, function key (on/off), separate application
+  - How displayed: new window, whole screen, split screen, pop-up boxes, hint icons
+  - Language: clear, familiar, consistent; instructional not descriptive
+  - Avoid blocks of text; clear indication of summary vs. example
+
+Design Principle: User support is NOT an add-on. Design it concurrently with the system.
+  Focus on content and context of help, not just technological implementation.
+
+
+────────────────────────────────────────────────────────────────────────────────
+WEB USABILITY — DETAILED (10 PRINCIPLES + ATTENTION DATA)
+────────────────────────────────────────────────────────────────────────────────
+
+10 PRINCIPLES OF GOOD WEBSITE DESIGN:
+
+W1. DON'T MAKE USERS THINK (Krug's First Law)
+  Implement: Self-explanatory navigation; clear structure; visible links.
+    Users shouldn't question what a button does or where a link goes.
+    F-pattern design: key info in top-left, horizontal bands.
+  Key: Every question mark in a user's mind is a usability failure.
+
+W2. DON'T SQUANDER USERS' PATIENCE
+  Implement: Minimize required input before delivering value.
+    Don't ask for email before they've seen the product.
+    Free exploration before account creation.
+  Anti-pattern: Long registration forms before user understands value.
+
+W3. MANAGE USERS' ATTENTION
+  Implement: Images > text in catching attention.
+    Bold text > plain text.
+    Avoid autoplay video (annoying, kills focus).
+    Use visual hierarchy (size, color, position) to guide eye.
+  Eye-tracking: Users follow F-pattern; most attention top-left.
+
+W4. STRIVE FOR FEATURE EXPOSURE
+  Implement: Main functions visible without scrolling.
+    Use clear 1-2-3 step guides for key user flows.
+    9 navigation options max visible at a glance.
+    No important features buried in sub-menus.
+
+W5. MAKE USE OF EFFECTIVE WRITING
+  Implement:
+    - Short and concise phrases
+    - Scannable layout (headings, bullets, bolded key terms)
+    - Plain and objective language
+    - No promotional fluff; no cute euphemistic button labels
+    - "Sign Up" beats "Start Your Journey Today"
+  Headline rules (BBC model — World's Best Headlines):
+    - Works out of context
+    - Front-loaded with strong keywords
+    - Average 5 words / 34 characters
+    - Tells reader something useful; no jargon or fads
+    - Omit non-essential words
+    - Predictable: user knows what they'll get before clicking
+
+W6. STRIVE FOR SIMPLICITY
+  Implement: KISS principle. Remove non-essential elements.
+    User-friendly print versions.
+    Less content, fewer ads = better user view.
+  Anti-pattern: Information overload; too many choices; cluttered layouts.
+
+W7. DON'T BE AFRAID OF WHITE SPACE
+  What it does: Reduces cognitive load; makes information perceivable.
+    Allows user to divide content into digestible pieces.
+    Complex structures = harder to read/scan.
+  Implement: Separate design elements with sufficient whitespace.
+    Use white space as primary design element.
+    Hierarchical structures reduce perceived complexity (Simon's Law):
+      "The better you manage to provide users with a sense of visual hierarchy,
+       the easier your content will be to perceive."
+
+W8. COMMUNICATE WITH VISIBLE LANGUAGE
+  Three cardinal principles:
+    ORGANIZE: Consistent structure, layout, navigation; same conventions to all elements.
+    ECONOMIZE: Do most with least visual cues; simplicity; clarity; distinctiveness.
+    COMMUNICATE: Match to user capabilities; max 3 typefaces, 3 sizes; 50-80 chars/line.
+
+W9. CONVENTIONS ARE OUR FRIENDS
+  Implement: Use standard UI patterns.
+    Don't innovate layout for novelty.
+    Test: Can a foreign-language user still navigate by convention?
+  Reduces learning curve; builds trust and credibility.
+
+W10. TEST EARLY, TEST OFTEN (TETO Principle)
+  "Testing 1 user early is better than testing 50 near the end." — Steve Krug
+  "Testing 1 user is 100% better than testing none."
+  Implement: Iterative usability testing throughout design.
+    Weinberg's Law: Developer cannot test own code (bias — "excellent judges of others").
+    Tests always produce useful results.
+
+ATTENTION AND SCANNING PATTERNS (Eye-Tracking Data):
+  - 69-80% of viewing time is on the LEFT half of the page (30% on right)
+  - 80% of viewing time above the fold (first screenful)
+  - 57% above the fold; 74% in first two screenfuls
+  - F-pattern: Horizontal scan across top, second scan lower, then vertical
+  - Important content: Between 1/3 and halfway across page from left
+  - Keep navigation top or left-aligned
+  - Put most important content above fold and in left-center zone
+  - Closer to top = higher chance of being read
+
+ABOVE-THE-FOLD RULES:
+  - Reserve top for high-priority content: key business and user goals
+  - Use headers, bold text to attract attention to important content
+  - Beware "false floors" (illusion of completeness in minimalist designs)
+  - Include signifiers showing content exists below fold (cut-off text)
+
+SORTING GUIDELINES:
+  Alphabetical sorting is usually wrong:
+  - Works ONLY when user knows exact name of what they're looking for
+  - Use instead: Ordinal sequences, timelines, frequency of use, geographic location, importance
+  - Example: Shoe widths sorted narrow-to-wide (4A, AAA, AA...), not A-Z
+
+RESET AND CANCEL BUTTONS:
+  Reset: Almost never helpful; remove unless:
+    - Same form filled repeatedly with significantly different data
+    - Complex dialog with good defaults user might want to revert
+  Cancel: Use sparingly on web (Back button often suffices).
+    Use when user might fear they've committed to something unwanted.
+    Required for downloads, file transfers, multi-step transactions.
+  Make All Form Entries Undoable:
+    - Text fields: user can always erase (undo available)
+    - Radio buttons: always include an explicit option for the default choice
+    - Pull-down menus: always include a selectable entry for default choice
+
+PASSWORD MASKING:
+  Nielsen Norman finding: Masking reduces usability without improving security
+    (most logins are private). Offer "show password" checkbox.
+  Masking causes: simpler passwords, copy-paste security risk, less confidence.
+
+WEB USERS BEHAVIOR (Key Insights):
+  - Users don't read; they SCAN
+  - Users don't make optimal choices; they SATISFICE (first good-enough option)
+  - Users follow their intuition; stick with what works
+  - Users want control; don't open links in new windows unexpectedly
+  - Users appreciate quality and credibility
+
+
+================================================================================
+SECTION 3: VISUAL DESIGN PRINCIPLES — DETAILED
+================================================================================
+
+V1. UNITY
+  What: All elements on the page feel harmonious and belong together.
+  Implement: Use a grid system; consistent color palette; consistent font family.
+    Increase white space between sections to create visual groups.
+    Avoid "accidentally" grouping unrelated elements.
+
+V2. HIERARCHY
+  What: Visual weight signals importance. Most important = largest/boldest/highest.
+  Implement:
+    - Primary: Largest heading, highest contrast
+    - Secondary: Medium size, moderate weight
+    - Tertiary: Small, light, supporting text
+    - Top of page = higher hierarchy than bottom
+    - Bold text = important; larger font = more important
+  Tools: Color, size, font weight, position.
+
+V3. BALANCE
+  What: Even distribution of visual weight prevents visual unease.
+  Types:
+    - Symmetrical: Mirror layout (calm, stable, formal)
+    - Asymmetrical: Different elements balanced by visual weight (dynamic, modern)
+  Implement: Imagine a center point; distribute elements for visual equilibrium.
+
+V4. CONTRAST
+  What: Making elements stand out via color, value, size differences.
+  Implement:
+    - Red for destructive actions (Delete on iOS)
+    - Green for positive actions (Accept, Go)
+    - High contrast CTA button vs. background
+  Cultural note: Red=lucky in China; White=funeral in some Asian cultures.
+    Always research cultural meaning of colors for the target market.
+    "Is their red lucky or angry? Is their black business-like or funerary?"
+
+V5. SCALE
+  What: Relative sizes communicate importance and depth.
+  Implement: Hero images > supporting images. Headline > body text.
+    Near objects appear larger (depth cue). Exaggerated scale = drama.
+
+V6. DOMINANCE
+  What: Single element draws the eye first.
+  Implement: One "hero" element per page/section.
+    Google homepage: Logo + search box = dominant.
+    Use positioning, shape, color, and scale to create dominance.
+    Maintain unity and balance alongside dominance.
+
+NEGATIVE SPACE (White Space):
+  What: Empty space in design; not wasted space but an active design element.
+  Effect: Makes the content that IS there more prominent and scannable.
+  Example: Google homepage is ~80% negative space — search box dominates.
+
+CASE STUDY: GOOGLE HOMEPAGE (Design Principles in Action):
+  Dominance:       Large logo + search box = core focus
+  Contrast/Color:  Bright primary colors; sufficient contrast against white
+  Shape:           Rectangular search box = delineates function
+  Negative Space:  Predominantly white; search box center of attention
+  Balance:         Vertically symmetrical; calm to look at
+  Hierarchy:       Logo > search box > buttons (in visual weight)
+
+CASE STUDY: QUARTZ HOMEPAGE:
+  Dominance:       Main story with large bold font catches eye immediately
+  Hierarchy:       Main story > 4 subordinate stories (font size decreasing)
+  Scale/Color:     Large "Q" mask establishes identity; greyscale fades to background
+  Negative Space:  Majority of page is negative space; hover reveals hero image
+  Unity:           Grid system; four equal-width stories uniformly spaced
+
+
+================================================================================
+SECTION 4: MNEMONICS AND GROUPINGS
+================================================================================
+
+--- SHNEIDERMAN'S 8 GOLDEN RULES: "SC-OD-PE-SR" ---
+S — Strive for Consistency
+C — shortcuts for frequent users (C for Ctrl shortcuts)
+O — Offer informative feedback
+D — Dialogs yield Closure
+P — Permit easy reversal
+E — Error prevention/handling
+S — Support locus of control
+R — Reduce STM load
+
+--- NIELSEN'S 10 HEURISTICS: "VMU-CERFE-HH" ---
+V — Visibility of system status
+M — Match system to real world
+U — User control and freedom
+C — Consistency and standards
+E — Error prevention
+R — Recognition over Recall
+F — Flexibility and efficiency
+E — Aesthetic (Economic/minimal) design
+H — Help users recognize/recover from errors
+H — Help and documentation
+
+--- NORMAN'S 6: "VFCMCA" ---
+Visibility | Feedback | Constraints | Mapping | Consistency | Affordance
+
+--- GESTALT 8 GROUPINGS ---
+Group 1 (Grouping by region): Common Region, Proximity
+Group 2 (Grouping by appearance): Similarity, Symmetry
+Group 3 (Grouping by motion): Common Fate
+Group 4 (Grouping by completion): Closure, Continuity
+Group 5 (Depth): Figure and Ground
+
+--- UNIVERSAL DESIGN 7: "EF-SI-PI-TE-LP-SS" ---
+Equitable | Flexible | Simple/Intuitive | Perceptible Info | Tolerance Error | Low Physical | Size/Space
+
+--- CIALDINI'S 6 PERSUASION: "RALS-SC" ---
+Reciprocity | Authority | Liking | Social Proof | Scarcity | Commitment
+
+--- USABILITY 5 E's ---
+Easy to Learn | Easy to Remember | Effective | Efficient | Enjoyable
+
+--- USABILITY 5 DIMENSIONS (Nielsen) ---
+Learnability | Efficiency | Memorability | Errors | Satisfaction
+
+--- 3 U's OF DESIGN ---
+Useful (provides needed features) | Usable (pleasant & simple to use) | Used (actually adopted)
+
+--- KRUG'S 10 WEB PRINCIPLES ---
+1. Don't Make Think
+2. Don't Squander Patience
+3. Manage Attention
+4. Feature Exposure
+5. Effective Writing
+6. Simplicity
+7. White Space
+8. Visible Language
+9. Conventions
+10. Test Early/Often
+
+--- RASKIN'S 3 LAWS (Don't, Don't, Do) ---
+1. DON'T harm work (data integrity)
+2. DON'T waste time (efficiency)
+3. DO be humane (user-centered)
+
+--- USER SUPPORT REQUIREMENTS: "AACRFU" ---
+Availability | Accuracy | Completeness | Robustness | Flexibility | Unobtrusiveness
+
+--- CATEGORIES OF DESIGN LAWS ---
+Memory Laws:     Miller (7±2), Primacy/Recency, Power Law of Practice
+Interaction Laws: Fitts' (target), Hick's (choices)
+Economy Laws:    Pareto (80/20), Zipf (least effort)
+Convention Laws: Jakob's Law
+Complexity Laws: Tesler's Law
+Ethics/Safety:   Raskin's 3 Laws
+
+--- INTERACTION STYLES MEMORY AID: "CF-MD-N" ---
+Command | Form Fill-In | Menu | Direct Manipulation | Natural Language
+(Expert→Novice direction for learnability: CLI hardest, Natural/Direct easiest)
+
+--- VISIBLE LANGUAGE 3 PRINCIPLES ---
+ORGANIZE → ECONOMIZE → COMMUNICATE
+
+--- HCI TRIANGLE ---
+USER ←→ INTERFACE ←→ COMPUTER
+
+
+================================================================================
+SECTION 5: MASTER DESIGN CHECKLIST (For Any Design Task)
+================================================================================
+
+Use this checklist when given a domain task like "design an e-commerce site" or
+"design a hospital information portal."
+
+────────────────────────────────────────────────────────────────────────────────
+PHASE 1: UNDERSTAND YOUR USERS
+────────────────────────────────────────────────────────────────────────────────
+[ ] Who are the users? (novice/expert; age; language; disabilities?)
+[ ] What is their PRIMARY task? (apply Pareto: design for the 20% features used 80%)
+[ ] What mental models do they bring? (Jakob's Law: what sites do they already know?)
+[ ] What interaction style suits them? (CLI/Forms/Menu/Direct Manipulation)
+[ ] Are there accessibility needs? (motor, visual, cognitive, hearing?)
+
+────────────────────────────────────────────────────────────────────────────────
+PHASE 2: STRUCTURE AND NAVIGATION
+────────────────────────────────────────────────────────────────────────────────
+[ ] Is navigation at top or left? (conventions — Jakob's Law)
+[ ] Does logo link to homepage?
+[ ] Are navigation labels clear, concise, and familiar (real-world language)?
+[ ] Are there ≤7 top-level navigation items? (Miller's 7±2)
+[ ] Most important items first and last in nav? (Primacy/Recency)
+[ ] Does the page have a clear visual hierarchy? (Hierarchy principle)
+[ ] Is critical content above the fold? (80% viewing time)
+[ ] Is content in left-center zone? (69% viewing time on left half)
+[ ] Is navigation consistent on every page? (S1 Shneiderman, N4 Nielsen)
+
+────────────────────────────────────────────────────────────────────────────────
+PHASE 3: LAYOUT AND VISUAL DESIGN
+────────────────────────────────────────────────────────────────────────────────
+[ ] Is there a clear dominant element per section? (Dominance)
+[ ] Is the design balanced? (Balance principle)
+[ ] Is there sufficient white space? (Reduce cognitive load; W7)
+[ ] Are related elements grouped visually? (Gestalt: Proximity, Common Region)
+[ ] Are unrelated elements visually separated? (Gestalt: Proximity)
+[ ] Do visual styles signal meaning consistently? (Gestalt: Similarity, N4)
+[ ] Does the design avoid excessive contrast/emphasis? (Von Restorff: use sparingly)
+[ ] Is the design symmetric or asymmetrically balanced? (Balance, Symmetry)
+[ ] Are visual lines used to guide the eye? (Gestalt: Continuity)
+[ ] Max 3 typefaces and 3 font sizes? (Visible Language rule)
+[ ] 50-80 characters per line of body text? (readability)
+[ ] Do shapes/colors carry appropriate psychological meaning? (Color Psych, Shape Psych)
+
+────────────────────────────────────────────────────────────────────────────────
+PHASE 4: INTERACTION AND FEEDBACK
+────────────────────────────────────────────────────────────────────────────────
+[ ] Does every action produce visible feedback? (S3, N1, D2)
+[ ] Are system state and progress always visible? (N1 Visibility)
+[ ] Are CTAs large enough and close to content? (Fitts' Law)
+[ ] Are destructive actions small, distant, or confirmed? (Fitts' Law reverse)
+[ ] Is undo/redo available for all reversible actions? (S5, N3)
+[ ] Are all form submissions confirmable? (S4 Closure)
+[ ] Does the system avoid auto-popups/unexpected navigation? (S7 Locus of Control)
+[ ] Are task flows no more than 7 steps? (Miller's Law)
+[ ] Are common tasks achievable in fewest clicks? (Zipf's Least Effort)
+[ ] Is the interaction style appropriate to the task? (CLI/Forms/Menu/Direct Manip)
+[ ] Do controls map logically to their effects? (Norman: Mapping)
+[ ] Do UI elements communicate how they should be used? (Norman: Affordance)
+
+────────────────────────────────────────────────────────────────────────────────
+PHASE 5: ERROR HANDLING
+────────────────────────────────────────────────────────────────────────────────
+[ ] Are error-prone inputs constrained? (S6, N5 — date pickers, dropdowns)
+[ ] Are required fields clearly marked before submission?
+[ ] Are error messages in plain language (no codes)? (N9)
+[ ] Do error messages specify the problem AND suggest a fix? (N9)
+[ ] Is inline validation provided (not just on submit)? (S6, N5)
+[ ] Are destructive actions confirmed before execution? (S5, N5)
+[ ] Is there soft-delete or undo for important deletions? (Raskin Law 1)
+[ ] Is there autosave for user-created content? (Raskin Law 1)
+
+────────────────────────────────────────────────────────────────────────────────
+PHASE 6: ACCESSIBILITY AND UNIVERSAL DESIGN
+────────────────────────────────────────────────────────────────────────────────
+[ ] All images have alt text? (Blindness — U4)
+[ ] All functions available via keyboard? (Motor, Blindness — U2)
+[ ] Logical tab order through the page? (Motor — U2)
+[ ] Skip-navigation link provided? (Blindness, Motor — U4)
+[ ] Color is NEVER the only differentiator? (Color blindness — U4)
+[ ] Sufficient color contrast (WCAG 4.5:1 minimum for text)? (Low vision)
+[ ] Captions for video; transcripts for audio? (Deafness — U4)
+[ ] Relative units used (%, em vs. px) for responsive layout? (Low vision — U7)
+[ ] Link text is meaningful out of context (not "click here")? (Blindness — U4)
+[ ] Layout works for both keyboard-only and mouse users? (Motor — U2)
+[ ] Content grouped under logical headings? (Cognitive disabilities — U3)
+[ ] Complex information broken into manageable chunks? (Cognitive — U3)
+[ ] No color-only frames or navigation schemes? (Blindness)
+
+────────────────────────────────────────────────────────────────────────────────
+PHASE 7: CONTENT AND WRITING
+────────────────────────────────────────────────────────────────────────────────
+[ ] Headlines are short, keyword-front-loaded, meaningful out of context?
+[ ] Button labels are direct (not cute/clever)?
+[ ] Content is scannable (headings, bullets, bold key terms)?
+[ ] No promotional fluff or jargon?
+[ ] Is the copy objective and informative?
+[ ] Is the most important content front-loaded?
+[ ] Sorting is by logic/frequency/importance (not A-Z unless appropriate)?
+
+────────────────────────────────────────────────────────────────────────────────
+PHASE 8: PERSUASION AND TRUST (especially e-commerce/SaaS)
+────────────────────────────────────────────────────────────────────────────────
+[ ] Is there social proof? (reviews, ratings, user counts — Cialdini)
+[ ] Is authority established? (certifications, client logos, awards — Cialdini)
+[ ] Is scarcity used where genuine? (stock levels, countdown — Cialdini)
+[ ] Is there a free/low-commitment entry point? (reciprocity — Cialdini)
+[ ] Is the brand voice likeable and relatable? (liking — Cialdini)
+[ ] Are trust signals visible near conversion points? (security badges, SSL, privacy)
+
+────────────────────────────────────────────────────────────────────────────────
+PHASE 9: HELP AND SUPPORT
+────────────────────────────────────────────────────────────────────────────────
+[ ] Is context-sensitive help available (tooltips, "?" icons)?
+[ ] Is there a searchable help center?
+[ ] Are wizards provided for complex or infrequent tasks?
+[ ] Does the wizard allow back-navigation and save state?
+[ ] Is help available without blocking the user's current work? (Unobtrusiveness)
+[ ] Is documentation organized by user task (not system architecture)?
+[ ] Are multiple help channels provided? (command, tutorial, documentation, assistant)
+
+────────────────────────────────────────────────────────────────────────────────
+PHASE 10: TESTING
+────────────────────────────────────────────────────────────────────────────────
+[ ] Has design been tested with at least 1 real user early? (Krug: W10)
+[ ] Are tests iterative throughout the design process?
+[ ] Is testing done by someone other than the designer? (Weinberg's Law)
+[ ] Have the top 20% of usability problems been addressed? (Pareto)
+[ ] Has the design been tested on mobile and desktop? (responsive)
+[ ] Has accessibility been tested (screen reader, keyboard-only)?
+
+────────────────────────────────────────────────────────────────────────────────
+QUICK 5-SECOND SELF-AUDIT
+────────────────────────────────────────────────────────────────────────────────
+In 5 seconds, a user should be able to answer:
+[ ] What site/app is this?
+[ ] What is the main thing I can do here?
+[ ] Where do I start?
+[ ] Is this trustworthy?
+[ ] How do I get help if stuck?
+
+If ANY answer is unclear → fix that first.
+
+
+================================================================================
+SECTION 6: DOMAIN-SPECIFIC APPLICATION GUIDE
+================================================================================
+
+────────────────────────────────────────────────────────────────────────────────
+DOMAIN: HOSPITAL / HEALTHCARE WEBSITE
+────────────────────────────────────────────────────────────────────────────────
+Critical needs: Trust, accessibility, emergency information, diverse users.
+
+Apply:
+  - N1 (Visibility of Status): Show doctor availability, appointment status clearly.
+  - N2 (Real-world language): "Book Appointment" not "Schedule Consultation Slot."
+  - Fitts' Law: Emergency/Ambulance button LARGE, prominently placed.
+  - Primacy: Emergency contacts at TOP of every page.
+  - Universal Design ALL 7: Hospital serves elderly, disabled, diverse users.
+  - Accessibility: Full keyboard nav; alt text; captions; high contrast.
+  - Cialdini (Authority): Show doctor credentials, years of experience, certifications.
+  - Cialdini (Social Proof): Patient testimonials, hospital accreditations.
+  - Color: Blue = trust (primary); Green = health/go; Red ONLY for emergency.
+  - Hierarchy: Emergency > Appointments > Information (clear visual priority).
+  - Mental Models: Standard hospital website conventions (search, departments, map).
+  - W2 (Don't squander patience): Allow search for doctor/department without login.
+  - S8 (Reduce STM load): Show appointment details on every step of booking.
+  - S4 (Closure): Clear "Booking Confirmed" screen with all details.
+  - Help: Prominent phone number / chat for those who can't use web form.
+  - Wizard: Multi-step appointment booking wizard with back navigation.
+
+────────────────────────────────────────────────────────────────────────────────
+DOMAIN: E-COMMERCE / ONLINE SHOPPING
+────────────────────────────────────────────────────────────────────────────────
+Critical needs: Trust, discoverability, easy checkout, persuasion, mobile-first.
+
+Apply:
+  - Pareto (80/20): Surface best-sellers / most searched categories prominently.
+  - Cialdini ALL 6:
+    - Scarcity: "Only 2 left in stock"; countdown timers on sales.
+    - Social Proof: Star ratings, review counts on product cards.
+    - Authority: Brand partnerships, certifications.
+    - Reciprocity: Free returns, free shipping threshold.
+    - Liking: Personalized recommendations.
+  - Fitts' Law: Add-to-cart button large; "Remove" link small and distant.
+  - Miller's 7±2: Product categories in navigation ≤7.
+  - Hick's Law: Don't show all products at once; filter/sort/category progressively.
+  - Gestalt Proximity: Group product name, price, rating, CTA together on cards.
+  - Gestalt Common Region: Use product cards with borders/shadows.
+  - S4 (Closure): Clear "Order Confirmed" page with order number and estimated delivery.
+  - S5 (Reversal): Easy return policy; "Edit Cart" available throughout checkout.
+  - S8 (Reduce STM): Show cart contents on every checkout step.
+  - N5 (Error Prevention): Mark unavailable size/color immediately when selected.
+  - Zipf (Least Effort): One-click checkout / saved payment methods.
+  - Color: Red/Orange for sale/urgency; Green for "Add to Cart"; Blue for trust.
+  - Left-aligned layout: navigation left; priority content left-center.
+  - Above-fold: Hero product and primary CTA above fold.
+  - Cancel button: Required for order cancellation; clearly labeled.
+  - Raskin Law 2: Auto-detect credit card type; don't ask user to specify.
+
+────────────────────────────────────────────────────────────────────────────────
+DOMAIN: EDUCATIONAL PLATFORM / LMS
+────────────────────────────────────────────────────────────────────────────────
+Critical needs: Learnability, motivation, progress tracking, diverse learners.
+
+Apply:
+  - Power Law of Practice: Design for progressive mastery; show learning curve.
+  - Dual-Coding Theory: Every concept = text + visual/diagram.
+  - Miller's 7±2: Course modules chunked into ≤7 sections.
+  - Primacy & Recency: Most important learning objectives at start and end.
+  - N1 (Visibility): Clear progress bar through course; % completion.
+  - S4 (Closure): Clear completion confirmation after each module.
+  - S5 (Reversal): Allow re-watching; re-attempting quizzes.
+  - Universal Design: Captions; transcripts; keyboard navigation; alt text.
+  - Gestalt Proximity: Group related content (lesson + quiz + resources together).
+  - Hierarchy: Module > Lesson > Topic clear visual hierarchy.
+  - Cialdini (Social Proof): Show enrollment count; learner testimonials.
+  - Von Restorff: Highlight key terms / exam-critical content distinctively.
+  - Help: Wizard-style onboarding for new students; context-sensitive tooltips.
+  - Wizards: Use for enrollment, course selection, profile setup.
+  - Colors: Blue/green (calm, growth); avoid red except for errors.
+
+────────────────────────────────────────────────────────────────────────────────
+DOMAIN: BANKING / FINTECH APP
+────────────────────────────────────────────────────────────────────────────────
+Critical needs: Security, trust, error prevention, clarity, speed for frequent users.
+
+Apply:
+  - Raskin Law 1: NEVER lose data; autosave; version history for transactions.
+  - Raskin Law 2: Auto-detect card type from card number; don't ask twice.
+  - N5 (Error Prevention): Confirm before any transfer; amount re-entry for large sums.
+  - S5 (Reversal): Soft-delete/cancel pending transfers; undo if within window.
+  - S4 (Closure): Clear "Transfer Successful" confirmation with reference number.
+  - S7 (Locus of Control): No unexpected transactions; user controls all settings.
+  - Tesler's Law: Move complexity (account validation, routing) to system side.
+  - Cialdini (Authority): Show security certifications, regulatory compliance badges.
+  - Cialdini (Social Proof): Customer count, years in operation.
+  - Fitts' Law: Transfer/Pay button large; dangerous "Close Account" deep in settings.
+  - Miller's 7±2: Transaction categories limited; dashboard items grouped.
+  - Colors: Blue (trust, security); Green (positive balance); Red (negative/alert).
+  - Accessibility: Full keyboard nav; screen reader support for account details.
+  - Error Messages: Plain language; exact guidance ("CVV must be 3 digits").
+  - S2 (Shortcuts): Quick transfer to recent recipients; saved payment templates.
+  - Password: Offer "show password" option (masking hurts usability without security benefit).
+
+────────────────────────────────────────────────────────────────────────────────
+DOMAIN: GOVERNMENT / PUBLIC SERVICE PORTAL
+────────────────────────────────────────────────────────────────────────────────
+Critical needs: Universal access, accessibility compliance, clarity, trust.
+
+Apply:
+  - Universal Design ALL 7 principles (legal compliance often required).
+  - WCAG 2.1 AA accessibility standards minimum.
+  - N2 (Real-world language): Plain language; no bureaucratic jargon.
+  - W9 (Conventions): Follow established government site conventions.
+  - Miller's 7±2: Navigation categories ≤7.
+  - Hick's Law: Guide users through tasks step by step (wizard flows).
+  - S6 (Error Prevention): Form validation; clear required vs optional fields.
+  - Cognitive Accessibility: Simple layouts; chunked information; logical headings.
+  - Color blindness: Never rely on color alone for meaning.
+  - Keyboard navigation: All functions available without mouse.
+  - Deafness: Captions, transcripts for all media.
+  - Help: Multiple channels (phone, chat, in-person); clear escalation path.
+  - Breadcrumbs: Essential for complex multi-department navigation.
+  - Skip navigation links: Required for screen reader users.
+  - Search: Prominent and functional.
+
+────────────────────────────────────────────────────────────────────────────────
+DOMAIN: MOBILE APP (GENERAL)
+────────────────────────────────────────────────────────────────────────────────
+Critical needs: Touch targets, thumb zone, minimal steps, fast feedback.
+
+Apply:
+  - Fitts' Law: Touch targets ≥44x44px; primary actions in thumb zone (bottom 2/3).
+  - Miller's 7±2: Bottom navigation ≤5 items; tabs ≤7.
+  - Hick's Law: Progressive disclosure; don't overwhelm with options.
+  - Direct Manipulation: Swipe, pinch, tap as primary interactions.
+  - N1 (Visibility): Loading spinners; progress bars; pull-to-refresh indicator.
+  - S3 (Feedback): Haptic feedback on key actions (where available).
+  - N3 (Control): Swipe-back gesture must work; undo available.
+  - Jakob's Law: Follow iOS/Android platform conventions.
+  - Gestalt: Cards for grouping; proximity for related actions.
+  - Accessibility: System font size respect; VoiceOver/TalkBack support.
+  - S4 (Closure): Confirmation screens for purchases, submissions.
+  - Raskin Law 2: Autofill, smart defaults, minimal required input.
+  - Color: Follow platform guidelines; sufficient contrast for outdoor use.
+
+
+================================================================================
+SECTION 7: CRITICAL NUMBERS AND RULES TO REMEMBER
+================================================================================
+
+  7 ± 2        — Miller's Law: Short-term memory capacity (chunks)
+  80/20        — Pareto: 80% usage from 20% features; 80% viewing time above fold
+  69%          — Viewing time on LEFT half of web page (30% right)
+  5 seconds    — Time user has to understand what your site is about
+  44 x 44 px   — Minimum touch target size (Apple Human Interface Guidelines)
+  3            — Max typefaces per design (Visible Language)
+  3            — Max font sizes per design (Visible Language)
+  50-80 chars  — Optimal line length for body text
+  5 words      — Average headline length (BBC model)
+  34 chars     — Average headline character count (BBC model)
+  1 in 12 men  — Color blindness prevalence (men); 1 in 200 women
+  10 heuristics — Nielsen
+  8 golden rules — Shneiderman
+  7 principles   — Universal Design
+  6 principles   — Cialdini Persuasion
+  8 laws         — Gestalt
+  6 principles   — Norman
+  5 E's          — Usability: Easy to Learn, Easy to Remember, Effective, Efficient, Enjoyable
+  5 dimensions   — Nielsen usability: Learnability, Efficiency, Memorability, Errors, Satisfaction
+  4 interaction styles — CLI, Form Fill, Menu, Direct Manipulation (+ Natural Language = 5)
+  3 U's          — Useful, Usable, Used
+  3 cardinal visible language rules — Organize, Economize, Communicate
+  3 Raskin Laws  — Don't harm work, Don't waste time, Be humane
+
+
+================================================================================
+SECTION 8: FAMOUS EXAMPLES AND CASE STUDIES (Exam-Ready)
+================================================================================
+
+GOOD DESIGN EXAMPLES:
+  Google Search:  Dominance (logo + box), Negative Space, Simplicity, Symmetry/Balance
+  Apple:          White space, Aesthetic Usability Effect, Skeuomorphism → Flat design evolution
+  Amazon:         Pareto (surface top products), Social Proof, Scarcity, Personalization
+  BBC News:       Short front-loaded headlines, clear hierarchy, scannable layout
+  Booking.com:    Scarcity principle ("2 rooms left"), progress indicators, clear closure
+  Airbnb:         Visceral reactions (destination imagery), Dual-coding (photo + description)
+  Netflix:        Shifted from cart to queue model; retained familiar UX conventions
+  Gmail:          "Undo Send" (Reversal); keyboard shortcuts (Shortcuts); labels (Recognition)
+  Dropbox:        Revision history (Raskin Law 1); simple onboarding
+  GitHub:         Type-to-confirm repo deletion (Error Prevention); version control (Reversal)
+  Simple Bank:    "Safe to Spend" (Raskin Law 2: system absorbs complexity)
+  Mac OS:         Caps Lock indicator IN text field (Raskin Law 3: single locus of attention)
+  MS Word:        Primacy/Recency in menus (File first, Help last)
+
+BAD DESIGN EXAMPLES (Classic Lectures):
+  Windows 8:          Violated mental model (no Start button); hidden features; cognitive overhead
+  QWERTY keyboard:    Survived beyond usefulness; Mental Model Inertia prevents DVORAK adoption
+  VCR/Set-top remotes: Poor visibility; multiple-function controls; no clear mapping
+  Photocopier (! vs C): ! = Copy, C = Cancel — violated mental models from calculators
+  Password masking:   Reduces usability without improving security (show-password needed)
+  Reset buttons:      Almost always hurts users; removed from web = better experience
+  "Click here" links: Meaningless out of context (breaks N6 and accessibility for blind users)
+  Alphabetical sorting: Wrong for most UI contexts (shoe widths, settings, app features)
+  Clippy (MS Office): Intrusive assistant that violated unobtrusiveness principle
+  "Beyond channels, beyond products, beyond distribution": Terrible tagline — incomprehensible
+  Windows 8 flat style: "Where can you click? Everything looks flat" — kills affordance
+
+KEY CONCEPTUAL DISTINCTIONS:
+  Help vs. Documentation:     Help = problem-specific; Documentation = system-general
+  Useful vs. Usable vs. Used: Must achieve all three for product success
+  Functionality vs. Usability: Functionality = what it does; Usability = how well users do it
+  Recognition vs. Recall:     Recognition = choose from options (easier); Recall = from memory (harder)
+  Satisficing vs. Optimizing: Users don't find the best option — they use the first good-enough one
+  Utility + Usability = Usefulness
+  Efficacy vs. Efficiency:    Efficacy = does it work at all; Efficiency = how well does it work
+  Blame Design, Not the User: Key HCI principle — bad UX makes users blame themselves, not the design
+
+DISCIPLINES CONTRIBUTING TO HCI:
+  Computer Science:     Technology, software design, UIMS
+  Cognitive Psychology: Information processing capabilities and limitations
+  Social Psychology:    Social and organizational structures
+  Ergonomics:           Hardware design, display readability
+  Linguistics:          Natural Language Processing
+  Artificial Intelligence: Intelligent software, adaptive systems
+  Engineering & Design: Graphic design, product design
+
+KEY PEOPLE:
+  Ben Shneiderman: 8 Golden Rules; Direct Manipulation concept; Human-Computer Interaction Lab UMaryland
+  Jakob Nielsen:   10 Heuristics; Nielsen Norman Group; Father of Usability Engineering
+  Donald Norman:   6 Design Principles; affordance concept; "Design of Everyday Things"
+  Paul Fitts:      Fitts' Law (1954) — target acquisition time
+  George Miller:   7±2 rule (1956) — "The Magical Number Seven, Plus or Minus Two"
+  Hick & Hyman:    Hick's Law — decision time vs. number of choices
+  Newell & Rosenbloom: Power Law of Practice
+  Vilfredo Pareto: Pareto Principle (80/20 rule)
+  George Zipf:     Zipf's Law — least effort principle
+  Larry Tesler:    Tesler's Law (XEROX PARC) — Conservation of Complexity
+  Jef Raskin:      3 Laws of Interaction Design (adapted from Asimov)
+  Dr. Robert Cialdini: 6 Principles of Persuasion ("Influence" book)
+  Wertheimer, Koffka, Kohler: Gestalt psychology founders (20th century German psychologists)
+  Steve Krug:      "Don't Make Me Think"; TETO principle; web usability
+  Simon's Law:     Visual hierarchy reduces perceived complexity
+  Weinberg's Law:  Developer cannot reliably test their own code
+
+
+================================================================================
+END OF HCI EXAM REFERENCE
+================================================================================

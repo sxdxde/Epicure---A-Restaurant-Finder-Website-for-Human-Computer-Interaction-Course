@@ -1,0 +1,123 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ── Global base ────────────────────────────────────────────────── */
+@layer base {
+  * { box-sizing: border-box; }
+
+  html { font-size: 18px; }
+
+  body {
+    background-color: #FAFAF8;
+    color: #1A1209;
+    font-family: 'Cormorant Garamond', Garamond, Georgia, serif;
+    font-weight: 400;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    letter-spacing: 0.01em;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: 'Cormorant Garamond', Garamond, Georgia, serif;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+  }
+
+  :focus-visible {
+    outline: 2px solid #C3A979;
+    outline-offset: 3px;
+    border-radius: 3px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+
+  ::-webkit-scrollbar { width: 5px; height: 5px; }
+  ::-webkit-scrollbar-track { background: #F5F0E8; }
+  ::-webkit-scrollbar-thumb { background: #DDD3C0; border-radius: 9999px; }
+  ::-webkit-scrollbar-thumb:hover { background: #C3A979; }
+
+  ::selection { background: rgba(195, 169, 121, 0.25); color: #1A1209; }
+}
+
+/* ── Component layer ─────────────────────────────────────────────── */
+@layer components {
+
+  /* Elegant card — Gestalt Common Region */
+  .card {
+    background: #FFFFFF;
+    border: 1px solid #E8DECA;
+    border-radius: 2px;
+    box-shadow: 0 1px 8px rgba(163,130,80,0.07), 0 4px 20px rgba(0,0,0,0.04);
+    transition: box-shadow 0.3s ease, transform 0.3s ease;
+  }
+
+  .card:hover {
+    box-shadow: 0 4px 24px rgba(163,130,80,0.14), 0 12px 40px rgba(0,0,0,0.07);
+  }
+
+  /* Divider line — thin and elegant */
+  .divider {
+    border: none;
+    border-top: 1px solid #E8DECA;
+  }
+
+  /* Input field */
+  .input-field {
+    @apply w-full bg-white border border-cream-border rounded-sm px-4 py-3
+           text-ink-primary placeholder:text-ink-light font-serif
+           focus:border-brand-primary focus:ring-2 focus:ring-brand-primary/20
+           focus:outline-none transition-all duration-200;
+  }
+
+  /* Eyebrow text — editorial style */
+  .eyebrow {
+    font-size: 0.7rem;
+    font-weight: 500;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: #8B7355;
+  }
+
+  /* Skeleton shimmer */
+  .skeleton {
+    background: linear-gradient(90deg, #EDE6D6 25%, #F5F0E8 50%, #EDE6D6 75%);
+    background-size: 500px 100%;
+    animation: shimmer 2s linear infinite;
+    border-radius: 2px;
+  }
+
+  /* Gold gradient text */
+  .gradient-text {
+    background: linear-gradient(135deg, #8B6914 0%, #C3A979 50%, #A08B5B 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  /* Nav link */
+  .nav-link {
+    @apply text-ink-muted hover:text-ink-primary transition-colors duration-200 font-serif;
+    font-size: 0.82rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+
+  /* Star */
+  .star-filled { color: #C3A979; }
+  .star-empty  { color: #DDD3C0; }
+}
+
+/* ── Utility extras ──────────────────────────────────────────────── */
+@layer utilities {
+  .no-scrollbar::-webkit-scrollbar { display: none; }
+  .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+  .text-balance { text-wrap: balance; }
+}
