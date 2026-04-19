@@ -1,0 +1,26 @@
+# Node
+RestaurantFinderApp/node_modules/
+RestaurantFinderApp/dist/
+RestaurantFinderApp/.env
+
+# Python venv
+.venv/
+__pycache__/
+*.pyc
+
+# LaTeX build artifacts
+*.aux
+*.log
+*.toc
+*.out
+*.synctex.gz
+*.fls
+*.fdb_latexmk
+
+# OS
+.DS_Store
+Thumbs.db
+
+# IDE
+.vscode/
+.idea/
