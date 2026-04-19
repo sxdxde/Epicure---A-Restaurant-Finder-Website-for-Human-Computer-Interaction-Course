@@ -235,3 +235,4 @@ End-Semester Human-Computer Interaction Project
 ## 📜 License
 
 This project is submitted as academic coursework. All restaurant data is fictional and generated for demonstration purposes.
+# Epicure---A-Restaurant-Finder-Website-for-Human-Computer-Interaction-Course
